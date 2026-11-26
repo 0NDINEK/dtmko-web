@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://dtmko.cz/">
 <meta property="og:image" content="https://dtmko.cz/assets/logo.png">
 <link rel="canonical" href="https://dtmko.cz/">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
@@ -127,7 +127,7 @@
       <p>Žádné přepínání mezi kreslicím programem, kontrolami a tabulkami. Program vede zakázku od prvního bodu po poslední přílohu.</p>
     </div>
     <ol class="steps">
-      <li><h3>Zakázka a podklady</h3><p>Založíte zakázku s hlavičkou, načtete referenční JVF nebo si stáhnete data z DMVS podle výřezu mapy.</p></li>
+      <li><h3>Zakázka a podklady</h3><p>Založíte zakázku s hlavičkou a načtete referenční JVF se stávajícími daty DTM.</p></li>
       <li><h3>Body</h3><p>Seznam souřadnic se rozřadí podle kódů na podrobné, identické a výškové body.</p></li>
       <li><h3>Kreslení</h3><p>Objekty ZPS kreslíte ve 2D i 3D s přichytáváním a katalogem všech typů objektů.</p></li>
       <li><h3>Kontroly</h3><p>Před odesláním se data zkontrolují podle kódů kontrol IS DMVS. Co je špatně, vidíte hned v plánku.</p></li>
@@ -165,8 +165,8 @@
 
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v3h16v-3"/></svg></div>
-        <h3>Podklady z DMVS a z map</h3>
-        <p>Veřejnou datovou sadu ZPS stáhnete podle výřezu. Pod plánek lze zapnout ortofoto, katastrální mapu i přesnost hranic parcel.</p>
+        <h3>Podkladové mapy</h3>
+        <p>Pod plánek lze zapnout ortofoto, katastrální mapu, přesnost hranic parcel i vrstvy z DTM: ZPS, technickou infrastrukturu a přípojky.</p>
       </div>
 
       <div class="card">
@@ -261,6 +261,21 @@
       <p>Aktualizace vycházejí, když přijde návrh na změnu nebo kvůli opravě chyby. Máte návrh na změnu? <a href="mailto:info@dtmko.cz">Napište nám.</a></p>
     </div>
     <div class="news">
+      <article>
+        <time datetime="2026-11-26">26. 11. 2026</time>
+        <div>
+          <ul>
+            <li>Technická zpráva v PDF je ve formátu PDF/A-2b a má v zápatí větu o náležitostech a přesnosti. Hotové PDF se po vytvoření zkontroluje.</li>
+            <li>Kontrolní kresba: stávající data se tisknou nejtenčí čárou, formát 1 × A4 je vždy na výšku a A3 na šířku. Opraveno prosvítání kresby pod popisovým polem.</li>
+            <li>Po exportu JVF, technické zprávy a měřického náčrtu je v hlášení zelená fajfka a tlačítko Otevřít soubor.</li>
+            <li>Nové tlačítko Na identický bod a samostatné skrytí stávajících a nových bodů.</li>
+            <li>Hromadné vyplnění je plovoucí okno, horní lišty mají nové rozložení a Nastavení je tlačítko. Zakázky jde třídit do vlastních záložek.</li>
+            <li>Tabulka souřadnic má nové sloupce (Objekt, Číslo bodu, Y, X, Z a Popis).</li>
+            <li>Oblast změny se u hustých změn počítá rychleji.</li>
+            <li>Tlačítko Podklady z DMVS (výřez) je skryté, funkci používalo jen málo lidí.</li>
+          </ul>
+        </div>
+      </article>
       <article>
         <time datetime="2026-11-25">25. 11. 2026</time>
         <div>
@@ -357,7 +372,7 @@
       </details>
       <details>
         <summary>Kam se posílají moje data?</summary>
-        <p>Nikam. Zakázky, kresby a všechny výstupy se zpracovávají a ukládají jen ve vašem počítači. Program nemá žádné sledování ani statistiky a žádná uživatelská data neodesílá. Internet používá jen tehdy, když o to požádáte nebo když kontroluje aktualizace: pro stažení podkladů z DMVS (přihlášení vaším certifikátem), podkladové mapy ČÚZK, doplnění údajů z ARES, zjištění kraje a nové verze programu.</p>
+        <p>Nikam. Zakázky, kresby a všechny výstupy se zpracovávají a ukládají jen ve vašem počítači. Program nemá žádné sledování ani statistiky a žádná uživatelská data neodesílá. Internet používá jen tehdy, když o to požádáte nebo když kontroluje aktualizace: pro podkladové mapy ČÚZK a DTM, doplnění údajů z ARES, zjištění kraje a nové verze programu.</p>
       </details>
       <details>
         <summary>Odesílá program data rovnou do IS DMVS?</summary>
@@ -369,7 +384,7 @@
       </details>
       <details>
         <summary>Funguje program bez internetu?</summary>
-        <p>Kreslení, kontroly a všechny exporty ano. Internet potřebují jen podklady z DMVS, podkladové mapy, doplnění údajů z ARES, Portál DMVS a aktualizace.</p>
+        <p>Kreslení, kontroly a všechny exporty ano. Internet potřebují jen podkladové mapy, doplnění údajů z ARES, Portál DMVS a aktualizace.</p>
       </details>
       <details>
         <summary>Windows hlásí „Neznámý vydavatel“ nebo instalátor zablokoval. Co s tím?</summary>
