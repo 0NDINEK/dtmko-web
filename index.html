@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://dtmko.cz/">
 <meta property="og:image" content="https://dtmko.cz/assets/logo.png">
 <link rel="canonical" href="https://dtmko.cz/">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
@@ -30,6 +30,7 @@
       <a href="#kontroly">Kontroly</a>
       <a href="#kompletka">Kompletka</a>
       <a href="#novinky">Novinky</a>
+      <a href="#planujeme">Plánujeme</a>
       <a href="#faq">Dotazy</a>
       <a href="stahnout/Ondrovo-DTMko-Setup.exe" class="dl" download>Stáhnout</a>
     </nav>
@@ -262,6 +263,15 @@
     </div>
     <div class="news">
       <article>
+        <time datetime="2026-12-01">1. 12. 2026</time>
+        <div>
+          <ul>
+            <li>Úvodní okno „Spouštění DTMka“ kontroluje novou verzi hned při startu, před stavbou programu. Otázka na aktualizaci se už neobjeví uprostřed práce. Oprava zamrznutí, když nabídka vyskočila za hlavním oknem.</li>
+            <li>Po prvním spuštění každé nové verze program jednou stáhne malý soubor s číslem verze, aby šlo odhadnout, kolik instalací verzi spustilo. Neodesílá se číslo instalace, jméno ani poloha. Jde vypnout v Nastavení → Aktualizace.</li>
+          </ul>
+        </div>
+      </article>
+      <article>
         <time datetime="2026-11-30">30. 11. 2026</time>
         <div>
           <ul>
@@ -383,8 +393,25 @@
   </div>
 </section>
 
+<!-- ================= PLÁNUJEME ================= -->
+<section id="planujeme" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Plánujeme</span>
+      <h2>Co se plánuje</h2>
+      <p>Plány nejsou závazné a nemají pevný termín. Máte nápad nebo potřebu? <a href="mailto:info@dtmko.cz">Napište nám.</a></p>
+    </div>
+    <div class="card plan">
+      <h3>Záložka UDM</h3>
+      <p><b>Do budoucna plánujeme přidat záložku UDM, ve které půjde kreslit skutečné stavy podle rozšířeného datového modelu ČKZ – UDM.</b></p>
+      <p>UDM (Univerzální datový model ČKZ) je rozšíření datového modelu DTM krajů, které vzniká pod hlavičkou České komory zeměměřičů. Má geodetům umožnit sbírat a spravovat standardní prostorová data v jednotné struktuře, včetně těch, která se do DTM zařadit nedají: například vrstevnice, šrafy, geodetické body, popisy a poznámky, dopravní značení, stromy nebo mobiliář. Data v UDM mají jít automaticky převést do DTM a využít i pro pasporty nebo projekci včetně exportu do CAD.</p>
+      <p>UDM se dál vyvíjí, proto se podoba záložky bude řídit jeho aktuální verzí. <a href="https://www.zememeric.cz/wp-content/uploads/2025/08/udm-Popis-struktury-UDM.pdf" target="_blank" rel="noopener">Popis struktury UDM (PDF, ČKZ)</a></p>
+    </div>
+  </div>
+</section>
+
 <!-- ================= FAQ ================= -->
-<section id="faq" class="alt">
+<section id="faq">
   <div class="wrap">
     <div class="sec-head">
       <span class="kicker">Dotazy</span>
@@ -397,7 +424,7 @@
       </details>
       <details>
         <summary>Kam se posílají moje data?</summary>
-        <p>Nikam. Zakázky, kresby a všechny výstupy se zpracovávají a ukládají jen ve vašem počítači. Program nemá žádné sledování ani statistiky a žádná uživatelská data neodesílá. Internet používá jen tehdy, když o to požádáte nebo když kontroluje aktualizace: pro podkladové mapy ČÚZK a DTM, doplnění údajů z ARES, zjištění kraje a nové verze programu.</p>
+        <p>Nikam. Zakázky, kresby a všechny výstupy se zpracovávají a ukládají jen ve vašem počítači a program je neodesílá. Internet používá jen tehdy, když o to požádáte nebo když kontroluje aktualizace: pro podkladové mapy ČÚZK a DTM, doplnění údajů z ARES, zjištění kraje a nové verze programu. Po prvním spuštění každé nové verze program navíc jednou stáhne z jejího vydání na GitHubu malý soubor s číslem verze. GitHub stažení počítá, takže se zjistí přibližný počet spuštěných instalací, ale bez čísla instalace, jména a polohy. Jde to vypnout v Nastavení → Aktualizace.</p>
       </details>
       <details>
         <summary>Odesílá program data rovnou do IS DMVS?</summary>
