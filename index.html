@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://dtmko.cz/">
 <meta property="og:image" content="https://dtmko.cz/assets/logo.png">
 <link rel="canonical" href="https://dtmko.cz/">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
@@ -58,7 +58,7 @@
     </div>
 
     <figure style="margin:0">
-      <div class="app" id="ukazka" role="group" aria-label="Ukázka okna programu, záložky ZPS a Weby DTM jdou přepnout">
+      <div class="app" id="ukazka" role="group" aria-label="Ukázka okna programu: záložky ZPS a Weby DTM a Katalog objektů ZPS jdou rozkliknout">
         <div class="app-title"><img src="assets/logo.png" alt="" width="26" height="16"> 00424 – Ondrovo DTMko (JVF DTM 1.5.0.2) <span class="wc"><i>—</i><i>☐</i><i>✕</i></span></div>
         <div class="app-bar">
           <span><img class="ik ik-l" src="assets/ikony/zakazky.png" alt=""><img class="ik ik-d" src="assets/ikony/zakazky-tmava.png" alt="">Zakázky</span><span><img class="ik ik-l" src="assets/ikony/nova.png" alt=""><img class="ik ik-d" src="assets/ikony/nova-tmava.png" alt="">Nová zakázka</span><span><img class="ik ik-l" src="assets/ikony/ulozit.png" alt=""><img class="ik ik-d" src="assets/ikony/ulozit-tmava.png" alt="">Uložit</span><span><img class="ik ik-l" src="assets/ikony/nastaveni.png" alt=""><img class="ik ik-d" src="assets/ikony/nastaveni-tmava.png" alt="">Nastavení</span><span><img class="ik ik-l" src="assets/ikony/napoveda.png" alt=""><img class="ik ik-d" src="assets/ikony/napoveda-tmava.png" alt="">Nápověda ▾</span>
@@ -67,8 +67,15 @@
         <div class="app-views">
         <div class="app-view" data-pohled="zps">
         <div class="app-tools">
-          <span>Katalog objektů ZPS ▾</span><span>Údaje zakázky</span><span>Načíst data (JVF)</span><span>Importovat body</span><span>Výstupy ▾</span><i class="br"></i>
+          <button type="button" data-katalog aria-expanded="false" aria-controls="katalog">Katalog objektů ZPS ▾</button><span>Údaje zakázky</span><span>Načíst data (JVF)</span><span>Importovat body</span><span>Výstupy ▾</span><i class="br"></i>
           <span>Kreslení ▾</span><span>Editace ▾</span><span>Manipulace ▾</span><span>Speciální funkce ▾</span><span>Načíst chyby</span><span>Tabulka souřadnic</span>
+        </div>
+        <div class="kat-kotva">
+          <div class="kat" id="katalog" role="dialog" aria-label="Katalog objektů ZPS" hidden>
+            <div class="kat-pas"><button type="button" data-karta="oblibene" title="Oblíbené a naposledy použité">★</button><button type="button" data-karta="vse">Vše</button><button type="button" data-karta="linie">Linie</button><button type="button" data-karta="znacky">Značky</button><button type="button" data-karta="plochy">Plochy</button><label>Hledat: <input type="search" id="kat-hledat" autocomplete="off"></label></div>
+            <ul class="kat-seznam" id="kat-seznam"></ul>
+            <p class="kat-napoveda" id="kat-napoveda"></p>
+          </div>
         </div>
         <div class="app-body">
           <div class="app-canvas">
@@ -130,7 +137,7 @@
         
         <div class="app-status"><span id="app-stav">Připraveno</span><span class="r">Zakázka: 00424 · JVF 1.5.0.2</span></div>
       </div>
-      <figcaption class="app-caption">Ilustrace okna programu. Zkuste přepnout záložky ZPS a Weby DTM.</figcaption>
+      <figcaption class="app-caption">Ilustrace okna programu. Zkuste otevřít Katalog objektů ZPS nebo přepnout na Weby DTM.</figcaption>
     </figure>
   </div>
 </div>
@@ -508,6 +515,7 @@
   </div>
 </footer>
 
-<script src="script.js?v=7"></script>
+<script src="katalog.js?v=1"></script>
+<script src="script.js?v=8"></script>
 </body>
 </html>

@@ -228,6 +228,27 @@ nav.main a.dl:hover { background: var(--accent-dark); color: #fff; }
   :root:not([data-theme="light"]) .card .ico.weby .ik-d { display: inline-block; }
 }
 .app-side h4.fold { margin: 10px 0 0; padding-top: 6px; border-top: 1px solid var(--line); }
+/* rozbalovací Katalog objektů ZPS jako v programu */
+.kat-kotva { position: relative; height: 0; z-index: 5; }
+.kat { position: absolute; top: -1px; left: 4px; width: calc(100% - 8px); height: 290px; display: flex; flex-direction: column; gap: 5px; padding: 6px 6px 4px; background: var(--bg); border: 1px solid var(--line); box-shadow: 0 8px 22px rgba(0, 0, 0, .28); font-size: 12px; }
+.kat-pas { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; }
+.kat-pas button { font: inherit; color: var(--text); background: var(--btn); border: 1px solid var(--line); border-radius: var(--r); padding: 2px 8px; cursor: pointer; }
+.kat-pas button:hover, .kat-pas button.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-dark); }
+.kat-pas label { margin-left: auto; display: flex; align-items: center; gap: 4px; color: var(--muted); }
+.kat-pas input { font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 2px 5px; width: 130px; }
+.kat-pas input:focus { border-color: var(--accent); outline: 0; }
+.kat-seznam { flex: 1; min-height: 0; overflow-y: auto; margin: 0; padding: 0; list-style: none; background: var(--card); border: 1px solid var(--line); }
+.kat-seznam li { display: flex; align-items: stretch; }
+.kat-seznam li:hover, .kat-seznam li.on { background: var(--accent-soft); }
+.kat-seznam button { font: inherit; color: var(--text); background: transparent; border: 0; cursor: pointer; padding: 3px 0; }
+.kat-seznam .hv { width: 24px; flex: none; color: var(--accent); }
+.kat-seznam .pol { flex: 1; min-width: 0; display: grid; grid-template-columns: 18px minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: 6px; text-align: left; padding-right: 6px; }
+.kat-seznam .pol span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kat-seznam .z { text-align: center; }
+.kat-seznam .s { color: var(--muted); }
+.kat-seznam .nic { padding: 8px; color: var(--muted); }
+.kat-napoveda { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.35; }
+@media (max-width: 560px) { .kat { height: 330px; font-size: 11px; } .kat-pas input { width: 96px; } .kat-seznam .pol { grid-template-columns: 16px minmax(0, 1fr); } .kat-seznam .s { display: none; } }
 .app-status .r { margin-left: auto; }
 #ukazka .app-status { flex-wrap: nowrap; white-space: nowrap; }
 #app-stav { min-width: 0; overflow: hidden; text-overflow: ellipsis; }

@@ -74,4 +74,114 @@
       }
     });
   }
+
+  // Ukázkový Katalog objektů ZPS: skutečné názvy z katalogu programu (katalog.js). Hvězdičky a výběr platí jen v ukázce.
+  var kat = document.getElementById("katalog");
+  var katTlacitko = okno && okno.querySelector("[data-katalog]");
+  if (kat && katTlacitko && window.KATALOG_ZPS) {
+    var seznam = document.getElementById("kat-seznam");
+    var hledat = document.getElementById("kat-hledat");
+    var napovedaKat = document.getElementById("kat-napoveda");
+    var polozky = window.KATALOG_ZPS.map(function (p) { return { druh: p[0], nazev: p[1], skupina: p[2], poradi: p[3] || 0 }; });
+    var oblibene = polozky.filter(function (p) { return p.poradi; }).sort(function (a, b) { return a.poradi - b.poradi; });
+    var posledni = [];
+    var karta = "oblibene";
+    var vybrany = null;
+    var ZNAKY = { l: "╱", b: "●", p: "▦" };
+
+    function bezDiakritiky(t) { return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+
+    function prvek(znacka, trida, text) {
+      var e = document.createElement(znacka);
+      if (trida) e.className = trida;
+      if (text !== undefined) e.textContent = text;
+      return e;
+    }
+
+    function polozkyKarty() {
+      var out;
+      if (karta === "oblibene") out = oblibene.concat(posledni.filter(function (p) { return oblibene.indexOf(p) < 0; }));
+      else if (karta === "linie") out = polozky.filter(function (p) { return p.druh === "l"; });
+      else if (karta === "znacky") out = polozky.filter(function (p) { return p.druh === "b"; });
+      else if (karta === "plochy") out = polozky.filter(function (p) { return p.druh === "p"; });
+      else out = polozky;
+      var t = bezDiakritiky(hledat.value.trim());
+      return t ? out.filter(function (p) { return bezDiakritiky(p.nazev + " " + p.skupina).indexOf(t) >= 0; }) : out;
+    }
+
+    function vykresli() {
+      var posun = seznam.scrollTop;
+      seznam.textContent = "";
+      var out = polozkyKarty();
+      out.forEach(function (p) {
+        var li = prvek("li", p === vybrany ? "on" : "");
+        var hv = prvek("button", "hv", oblibene.indexOf(p) >= 0 ? "★" : "☆");
+        hv.type = "button";
+        hv.setAttribute("aria-label", (oblibene.indexOf(p) >= 0 ? "Odebrat z oblíbených: " : "Přidat do oblíbených: ") + p.nazev);
+        hv.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var i = oblibene.indexOf(p);
+          if (i >= 0) oblibene.splice(i, 1); else oblibene.push(p);
+          vykresli();
+        });
+        var pol = prvek("button", "pol");
+        pol.type = "button";
+        pol.title = p.nazev + " · " + p.skupina;
+        pol.appendChild(prvek("span", "z", ZNAKY[p.druh]));
+        pol.appendChild(prvek("span", "n", p.nazev));
+        pol.appendChild(prvek("span", "s", p.skupina));
+        pol.addEventListener("click", function (e) {
+          e.stopPropagation();
+          vybrany = p;
+          posledni = [p].concat(posledni.filter(function (q) { return q !== p; })).slice(0, 8);
+          zavri();
+          document.getElementById("app-stav").textContent = "Kreslíte: " + p.nazev;
+          katTlacitko.focus();
+        });
+        li.appendChild(hv);
+        li.appendChild(pol);
+        seznam.appendChild(li);
+      });
+      if (!out.length) seznam.appendChild(prvek("li", "nic", "Nic neodpovídá hledání."));
+      seznam.scrollTop = posun;
+    }
+
+    function prepniKartu(k) {
+      karta = k;
+      kat.querySelectorAll("[data-karta]").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-karta") === k); });
+      napovedaKat.textContent = k === "plochy"
+        ? "Plocha se do JVF zapisuje jako hraniční linie a definiční bod. Tady se vybírá definiční bod."
+        : k === "oblibene"
+          ? "Oblíbené typy a naposledy použité. Hvězdičkou si je přidáte nebo odeberete."
+          : "Klik na ☆ přidá typ mezi oblíbené (karta ★), klik na název ho vybere.";
+      seznam.scrollTop = 0;
+      vykresli();
+    }
+
+    function zavri() {
+      kat.hidden = true;
+      katTlacitko.classList.remove("on");
+      katTlacitko.setAttribute("aria-expanded", "false");
+    }
+
+    katTlacitko.addEventListener("click", function () {
+      if (!kat.hidden) { zavri(); return; }
+      kat.hidden = false;
+      katTlacitko.classList.add("on");
+      katTlacitko.setAttribute("aria-expanded", "true");
+      hledat.value = "";
+      prepniKartu(karta);
+    });
+    kat.querySelectorAll("[data-karta]").forEach(function (b) {
+      b.addEventListener("click", function () { prepniKartu(b.getAttribute("data-karta")); });
+    });
+    hledat.addEventListener("input", function () { seznam.scrollTop = 0; vykresli(); });
+    // zavření klávesou Esc, klikem mimo okno katalogu nebo přepnutím záložky
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !kat.hidden) { zavri(); katTlacitko.focus(); } });
+    document.addEventListener("click", function (e) {
+      if (kat.hidden) return;
+      var cesta = e.composedPath ? e.composedPath() : [];
+      if (cesta.indexOf(kat) < 0 && cesta.indexOf(katTlacitko) < 0) zavri();
+    });
+  }
 })();
