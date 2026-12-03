@@ -189,14 +189,25 @@ nav.main a.dl:hover { background: var(--accent-dark); color: #fff; }
 /* lišta i nástroje se zmenšují spolu s obrázkem (jednotky cqw = šířka obrázku), takže ikony zůstávají na jednom řádku */
 .hero figure { container-type: inline-size; min-width: 0; }
 .app-bar { display: flex; flex-wrap: nowrap; align-items: center; gap: 0 .1em; padding: .3em .35em; background: var(--bg); border-bottom: 1px solid var(--line); font-size: 11px; font-size: clamp(6.5px, 1.9cqw, 11.5px); }
-.app-bar span { display: inline-flex; align-items: center; gap: .28em; padding: .36em .27em; white-space: nowrap; }
+.app-bar span, .app-bar button { display: inline-flex; align-items: center; gap: .28em; padding: .36em .27em; white-space: nowrap; }
 .app-bar .ik { width: 1.28em; height: 1.28em; }
-.app-bar span:hover { background: var(--accent-soft); color: var(--accent-dark); }
-.app-bar span.on { background: var(--accent-soft); color: var(--accent-dark); font-weight: 600; }
+.app-bar button { font: inherit; color: inherit; background: transparent; border: 0; cursor: pointer; }
+.app-bar button:hover { background: var(--accent-soft); color: var(--accent-dark); }
+.app-bar button.on { background: var(--accent-soft); color: var(--accent-dark); font-weight: 600; }
 .app-bar .sep { width: 1px; align-self: stretch; background: var(--line); margin: .27em; }
 .app-tools { display: flex; flex-wrap: wrap; gap: .27em; padding: .45em .55em; background: var(--bg); border-bottom: 1px solid var(--line); font-size: 11px; font-size: clamp(6.5px, 1.9cqw, 11px); }
-.app-tools span { border: 1px solid var(--line); background: var(--btn); border-radius: var(--r); padding: .18em .7em; white-space: nowrap; }
-.app-tools span:hover { border-color: var(--accent); background: var(--accent-soft); }
+.app-tools span, .app-tools button { border: 1px solid var(--line); background: var(--btn); border-radius: var(--r); padding: .18em .7em; white-space: nowrap; }
+.app-tools button { display: inline-flex; align-items: center; gap: .3em; font: inherit; color: inherit; cursor: pointer; }
+.app-tools button .ik { width: 1.28em; height: 1.28em; }
+.app-tools button:hover:not(:disabled), .app-tools button.on { border-color: var(--accent); background: var(--accent-soft); }
+.app-tools button:disabled { color: var(--muted-2); cursor: default; }
+/* oba pohledy leží přes sebe, takže okno při přepnutí nemění výšku */
+.app-views { display: grid; grid-template-columns: minmax(0, 1fr); }
+.app-view { grid-area: 1 / 1; min-width: 0; display: flex; flex-direction: column; }
+.app-view.off { visibility: hidden; }
+.app-web { flex: 1; margin: 6px; min-height: 140px; display: grid; place-content: center; text-align: center; background: var(--bg-2); border: 1px solid var(--line); padding: 14px; }
+.app-web p { margin: 0; max-width: 40ch; color: var(--muted); }
+.app-web b { display: block; margin-bottom: 4px; color: var(--accent-dark); font-size: 14px; }
 .app-tools .br { flex-basis: 100%; height: 0; }
 .ik { width: 16px; height: 16px; flex: none; }
 .ik-d { display: none; }
@@ -218,6 +229,8 @@ nav.main a.dl:hover { background: var(--accent-dark); color: #fff; }
 }
 .app-side h4.fold { margin: 10px 0 0; padding-top: 6px; border-top: 1px solid var(--line); }
 .app-status .r { margin-left: auto; }
+#ukazka .app-status { flex-wrap: nowrap; white-space: nowrap; }
+#app-stav { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 
 .app-body { display: grid; grid-template-columns: 1fr 150px; }
 .app-canvas { background: var(--canvas); border-right: 1px solid var(--line); position: relative; }

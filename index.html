@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://dtmko.cz/">
 <meta property="og:image" content="https://dtmko.cz/assets/logo.png">
 <link rel="canonical" href="https://dtmko.cz/">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
@@ -58,12 +58,14 @@
     </div>
 
     <figure style="margin:0">
-      <div class="app" role="img" aria-label="Ilustrace okna programu: plánek s novými, upravenými a smazanými objekty, vpravo vlastnosti vybraného objektu, dole výsledek kontrol">
+      <div class="app" id="ukazka" role="group" aria-label="Ukázka okna programu, záložky ZPS a Weby DTM jdou přepnout">
         <div class="app-title"><img src="assets/logo.png" alt="" width="26" height="16"> 00424 – Ondrovo DTMko (JVF DTM 1.5.0.2) <span class="wc"><i>—</i><i>☐</i><i>✕</i></span></div>
         <div class="app-bar">
           <span><img class="ik ik-l" src="assets/ikony/zakazky.png" alt=""><img class="ik ik-d" src="assets/ikony/zakazky-tmava.png" alt="">Zakázky</span><span><img class="ik ik-l" src="assets/ikony/nova.png" alt=""><img class="ik ik-d" src="assets/ikony/nova-tmava.png" alt="">Nová zakázka</span><span><img class="ik ik-l" src="assets/ikony/ulozit.png" alt=""><img class="ik ik-d" src="assets/ikony/ulozit-tmava.png" alt="">Uložit</span><span><img class="ik ik-l" src="assets/ikony/nastaveni.png" alt=""><img class="ik ik-d" src="assets/ikony/nastaveni-tmava.png" alt="">Nastavení</span><span><img class="ik ik-l" src="assets/ikony/napoveda.png" alt=""><img class="ik ik-d" src="assets/ikony/napoveda-tmava.png" alt="">Nápověda ▾</span>
-          <i class="sep"></i><span class="on"><img class="ik ik-l" src="assets/ikony/zps.png" alt=""><img class="ik ik-d" src="assets/ikony/zps-tmava.png" alt="">ZPS</span><span><img class="ik ik-l" src="assets/ikony/portal.png" alt=""><img class="ik ik-d" src="assets/ikony/portal-tmava.png" alt="">Weby DTM</span>
+          <i class="sep"></i><button type="button" class="on" data-view="zps" aria-pressed="true"><img class="ik ik-l" src="assets/ikony/zps.png" alt=""><img class="ik ik-d" src="assets/ikony/zps-tmava.png" alt="">ZPS</button><button type="button" data-view="weby" aria-pressed="false"><img class="ik ik-l" src="assets/ikony/portal.png" alt=""><img class="ik ik-d" src="assets/ikony/portal-tmava.png" alt="">Weby DTM</button>
         </div>
+        <div class="app-views">
+        <div class="app-view" data-pohled="zps">
         <div class="app-tools">
           <span>Katalog objektů ZPS ▾</span><span>Údaje zakázky</span><span>Načíst data (JVF)</span><span>Importovat body</span><span>Výstupy ▾</span><i class="br"></i>
           <span>Kreslení ▾</span><span>Editace ▾</span><span>Manipulace ▾</span><span>Speciální funkce ▾</span><span>Načíst chyby</span><span>Tabulka souřadnic</span>
@@ -119,9 +121,16 @@
           <div><span class="c-warn">▲</span><b>3.7</b> Volné konce sousedních hranic</div>
           <div><span class="c-ok">✓</span><b>1.2</b> Oblast změny je v pořádku</div>
         </div>
-        <div class="app-status" aria-hidden="true"><span>Připraveno</span><span class="r">Zakázka: 00424 · JVF 1.5.0.2</span></div>
+        </div>
+        <div class="app-view off" data-pohled="weby">
+        <div class="app-tools"><button type="button" data-web="Portál DMVS" data-popis="Portál Digitální mapy veřejné správy (ČÚZK)"><img class="ik ik-l" src="assets/ikony/web_dmvs.png" alt=""><img class="ik ik-d" src="assets/ikony/web_dmvs-tmava.png" alt="">Portál DMVS</button><button type="button" data-web="Slovník DTM" data-popis="Slovník datového modelu DTM od IPR Praha"><img class="ik ik-l" src="assets/ikony/web_slovnik.png" alt=""><img class="ik ik-d" src="assets/ikony/web_slovnik-tmava.png" alt="">Slovník DTM</button><button type="button" data-web="DTM Wiki" data-popis="DTM Wiki od ČÚZK: výklad a návody k digitální technické mapě"><img class="ik ik-l" src="assets/ikony/web_wiki.png" alt=""><img class="ik ik-d" src="assets/ikony/web_wiki-tmava.png" alt="">DTM Wiki</button><button type="button" data-web="Katalog požadavků DTM" data-popis="Katalog požadavků DTM"><img class="ik ik-l" src="assets/ikony/web_katalog.png" alt=""><img class="ik ik-d" src="assets/ikony/web_katalog-tmava.png" alt="">Katalog požadavků DTM</button><i class="br"></i><button type="button" data-akce="znovu" disabled>Načíst znovu</button><button type="button" data-akce="prohlizec" disabled>Otevřít v běžném prohlížeči</button><button type="button" data-akce="zavrit" disabled>Zavřít</button></div>
+        <div class="app-web" aria-live="polite"><p><b id="web-nazev">Weby DTM</b><span id="web-popis">Otevřete Portál DMVS nebo Slovník DTM. V programu se stránka otevře přímo tady a přihlášení si okno pamatuje.</span></p></div>
+        </div>
+        </div>
+        
+        <div class="app-status"><span id="app-stav">Připraveno</span><span class="r">Zakázka: 00424 · JVF 1.5.0.2</span></div>
       </div>
-      <figcaption class="app-caption">Ilustrace okna programu</figcaption>
+      <figcaption class="app-caption">Ilustrace okna programu. Zkuste přepnout záložky ZPS a Weby DTM.</figcaption>
     </figure>
   </div>
 </div>
@@ -499,6 +508,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=6"></script>
+<script src="script.js?v=7"></script>
 </body>
 </html>
