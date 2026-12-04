@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://dtmko.cz/">
 <meta property="og:image" content="https://dtmko.cz/assets/logo.png">
 <link rel="canonical" href="https://dtmko.cz/">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
@@ -58,11 +58,11 @@
     </div>
 
     <figure style="margin:0">
-      <div class="app" id="ukazka" role="group" aria-label="Ukázka okna programu: záložky ZPS a Weby DTM a Katalog objektů ZPS jdou rozkliknout">
+      <div class="app" id="ukazka" role="group" aria-label="Ukázka okna programu: záložky ZPS, UDM, Výpočty a Weby DTM a Katalog objektů ZPS jdou rozkliknout">
         <div class="app-title"><img src="assets/logo.png" alt="" width="26" height="16"> 00424 – Ondrovo DTMko (JVF DTM 1.5.0.2) <span class="wc"><i>—</i><i>☐</i><i>✕</i></span></div>
         <div class="app-bar">
           <span><img class="ik ik-l" src="assets/ikony/zakazky.png" alt=""><img class="ik ik-d" src="assets/ikony/zakazky-tmava.png" alt="">Zakázky</span><span><img class="ik ik-l" src="assets/ikony/nova.png" alt=""><img class="ik ik-d" src="assets/ikony/nova-tmava.png" alt="">Nová zakázka</span><span><img class="ik ik-l" src="assets/ikony/ulozit.png" alt=""><img class="ik ik-d" src="assets/ikony/ulozit-tmava.png" alt="">Uložit</span><span><img class="ik ik-l" src="assets/ikony/nastaveni.png" alt=""><img class="ik ik-d" src="assets/ikony/nastaveni-tmava.png" alt="">Nastavení</span><span><img class="ik ik-l" src="assets/ikony/napoveda.png" alt=""><img class="ik ik-d" src="assets/ikony/napoveda-tmava.png" alt="">Nápověda ▾</span>
-          <i class="sep"></i><button type="button" class="on" data-view="zps" aria-pressed="true"><img class="ik ik-l" src="assets/ikony/zps.png" alt=""><img class="ik ik-d" src="assets/ikony/zps-tmava.png" alt="">ZPS</button><button type="button" data-view="weby" aria-pressed="false"><img class="ik ik-l" src="assets/ikony/portal.png" alt=""><img class="ik ik-d" src="assets/ikony/portal-tmava.png" alt="">Weby DTM</button>
+          <i class="sep"></i><button type="button" class="on" data-view="zps" aria-pressed="true"><img class="ik ik-l" src="assets/ikony/zps.png" alt=""><img class="ik ik-d" src="assets/ikony/zps-tmava.png" alt="">ZPS</button><button type="button" data-view="udm" aria-pressed="false"><img class="ik ik-l" src="assets/ikony/udm.png" alt=""><img class="ik ik-d" src="assets/ikony/udm-tmava.png" alt="">UDM</button><button type="button" data-view="vypocty" aria-pressed="false"><img class="ik ik-l" src="assets/ikony/vypocty.png" alt=""><img class="ik ik-d" src="assets/ikony/vypocty-tmava.png" alt="">Výpočty</button><button type="button" data-view="weby" aria-pressed="false"><img class="ik ik-l" src="assets/ikony/portal.png" alt=""><img class="ik ik-d" src="assets/ikony/portal-tmava.png" alt="">Weby DTM</button>
         </div>
         <div class="app-views">
         <div class="app-view" data-pohled="zps">
@@ -129,6 +129,14 @@
           <div><span class="c-ok">✓</span><b>1.2</b> Oblast změny je v pořádku</div>
         </div>
         </div>
+        <div class="app-view off" data-pohled="udm">
+          <div class="wip"><span>WIP (work in progress) – záložka ještě není hotová</span></div>
+          <div class="app-web"><p><b>UDM</b><span>Připravujeme. Záložku zatím staví kreslení skřítci.</span></p></div>
+        </div>
+        <div class="app-view off" data-pohled="vypocty">
+          <div class="wip"><span>WIP (work in progress) – záložka ještě není hotová</span></div>
+          <div class="app-web"><p><b>Výpočty</b><span>Připravujeme. Geodetické výpočty teprve ladíme.</span></p></div>
+        </div>
         <div class="app-view off" data-pohled="weby">
         <div class="app-tools"><button type="button" data-web="Portál DMVS" data-popis="Portál Digitální mapy veřejné správy (ČÚZK)"><img class="ik ik-l" src="assets/ikony/web_dmvs.png" alt=""><img class="ik ik-d" src="assets/ikony/web_dmvs-tmava.png" alt="">Portál DMVS</button><button type="button" data-web="Slovník DTM" data-popis="Slovník datového modelu DTM od IPR Praha"><img class="ik ik-l" src="assets/ikony/web_slovnik.png" alt=""><img class="ik ik-d" src="assets/ikony/web_slovnik-tmava.png" alt="">Slovník DTM</button><button type="button" data-web="DTM Wiki" data-popis="DTM Wiki od ČÚZK: výklad a návody k digitální technické mapě"><img class="ik ik-l" src="assets/ikony/web_wiki.png" alt=""><img class="ik ik-d" src="assets/ikony/web_wiki-tmava.png" alt="">DTM Wiki</button><button type="button" data-web="Katalog požadavků DTM" data-popis="Katalog požadavků DTM"><img class="ik ik-l" src="assets/ikony/web_katalog.png" alt=""><img class="ik ik-d" src="assets/ikony/web_katalog-tmava.png" alt="">Katalog požadavků DTM</button><i class="br"></i><button type="button" data-akce="znovu" disabled>Načíst znovu</button><button type="button" data-akce="prohlizec" disabled>Otevřít v běžném prohlížeči</button><button type="button" data-akce="zavrit" disabled>Zavřít</button></div>
         <div class="app-web" aria-live="polite"><p><b id="web-nazev">Weby DTM</b><span id="web-popis">Otevřete Portál DMVS nebo Slovník DTM. V programu se stránka otevře přímo tady a přihlášení si okno pamatuje.</span></p></div>
@@ -137,7 +145,7 @@
         
         <div class="app-status"><span id="app-stav">Připraveno</span><span class="r">Zakázka: 00424 · JVF 1.5.0.2</span></div>
       </div>
-      <figcaption class="app-caption">Ilustrace okna programu. Zkuste otevřít Katalog objektů ZPS nebo přepnout na Weby DTM.</figcaption>
+      <figcaption class="app-caption">Ilustrace okna programu. Zkuste otevřít Katalog objektů ZPS nebo přepínat záložky.</figcaption>
     </figure>
   </div>
 </div>
@@ -285,6 +293,17 @@
       <p>Aktualizace vycházejí, když přijde návrh na změnu nebo kvůli opravě chyby. Máte návrh na změnu? <a href="mailto:info@dtmko.cz">Napište nám.</a></p>
     </div>
     <div class="news">
+      <article>
+        <time datetime="2026-12-04">4. 12. 2026</time>
+        <div>
+          <ul>
+            <li><b>Přípravy pro UDM:</b> v horní liště přibyla záložka UDM. Zatím je prázdná, má pásku WIP (rozpracováno) a staví ji kreslení skřítci.</li>
+            <li><b>Přípravy pro výpočetní modul:</b> přibyla záložka Výpočty, také s páskou WIP. Geodetické výpočty v ní teprve ladíme, výsledky si proto ověřujte.</li>
+            <li>Program jde spustit jen jednou: druhé spuštění ukáže už otevřené okno a dvojklik na zakázku ji otevře v běžícím programu.</li>
+            <li>Horní lišta se v úzkém okně stáhne, aby se vešla všechna tlačítka.</li>
+          </ul>
+        </div>
+      </article>
       <article>
         <time datetime="2026-12-02">2. 12. 2026</time>
         <div>
@@ -442,12 +461,14 @@
     <div class="card plan">
       <h3>Záložka UDM</h3>
       <p><b>Do budoucna plánujeme přidat záložku UDM, ve které půjde kreslit skutečné stavy podle rozšířeného datového modelu ČKZ – UDM.</b></p>
+      <p>Přípravy už začaly, záložka je v programu s páskou WIP.</p>
       <p>UDM (Univerzální datový model ČKZ) je rozšíření datového modelu DTM krajů, které vzniká pod hlavičkou České komory zeměměřičů. Má geodetům umožnit sbírat a spravovat standardní prostorová data v jednotné struktuře, včetně těch, která se do DTM zařadit nedají: například vrstevnice, šrafy, geodetické body, popisy a poznámky, dopravní značení, stromy nebo mobiliář. Data v UDM mají jít automaticky převést do DTM a využít i pro pasporty nebo projekci včetně exportu do CAD.</p>
       <p>UDM se dál vyvíjí, proto se podoba záložky bude řídit jeho aktuální verzí. <a href="https://www.zememeric.cz/wp-content/uploads/2025/08/udm-Popis-struktury-UDM.pdf" target="_blank" rel="noopener">Popis struktury UDM (PDF, ČKZ)</a></p>
     </div>
     <div class="card plan">
       <h3>Záložka Výpočty</h3>
       <p><b>Do budoucna plánujeme přidat záložku Výpočty s modulem pro geodetické výpočty přímo v DTMko.</b></p>
+      <p>Přípravy už začaly, záložka je v programu s páskou WIP.</p>
       <p>Naměřená data půjde spočítat a nové body rovnou použít v zakázce, bez přepínání do jiného programu. Ke každému výpočtu počítáme s protokolem.</p>
       <ul>
         <li><b>Polygonové pořady:</b> připojené a orientované, vetknuté, uzavřené i volné, s odchylkami a jejich porovnáním s mezními</li>

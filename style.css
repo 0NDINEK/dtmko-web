@@ -188,7 +188,7 @@ nav.main a.dl:hover { background: var(--accent-dark); color: #fff; }
 /* horní lišta programu s piktogramy (assets/ikony, vykreslené z programu) */
 /* lišta i nástroje se zmenšují spolu s obrázkem (jednotky cqw = šířka obrázku), takže ikony zůstávají na jednom řádku */
 .hero figure { container-type: inline-size; min-width: 0; }
-.app-bar { display: flex; flex-wrap: nowrap; align-items: center; gap: 0 .1em; padding: .3em .35em; background: var(--bg); border-bottom: 1px solid var(--line); font-size: 11px; font-size: clamp(6.5px, 1.9cqw, 11.5px); }
+.app-bar { display: flex; flex-wrap: nowrap; align-items: center; gap: 0 .1em; padding: .3em .35em; background: var(--bg); border-bottom: 1px solid var(--line); font-size: 11px; font-size: clamp(5.8px, 1.72cqw, 11px); }
 .app-bar span, .app-bar button { display: inline-flex; align-items: center; gap: .28em; padding: .36em .27em; white-space: nowrap; }
 .app-bar .ik { width: 1.28em; height: 1.28em; }
 .app-bar button { font: inherit; color: inherit; background: transparent; border: 0; cursor: pointer; }
@@ -249,6 +249,9 @@ nav.main a.dl:hover { background: var(--accent-dark); color: #fff; }
 .kat-seznam .nic { padding: 8px; color: var(--muted); }
 .kat-napoveda { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.35; }
 @media (max-width: 560px) { .kat { height: 330px; font-size: 11px; } .kat-pas input { width: 96px; } .kat-seznam .pol { grid-template-columns: 16px minmax(0, 1fr); } .kat-seznam .s { display: none; } }
+/* páska WIP rozpracovaných záložek, jako ve wip.py */
+.wip { height: 20px; flex: none; display: flex; justify-content: center; overflow: hidden; background: repeating-linear-gradient(135deg, #ffcb2b 0 8px, #1f1f1f 8px 16px); }
+.wip span { background: #ffcb2b; color: #1f1f1f; font-weight: 700; padding: 0 12px; line-height: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; font-size: 11px; }
 .app-status .r { margin-left: auto; }
 #ukazka .app-status { flex-wrap: nowrap; white-space: nowrap; }
 #app-stav { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
