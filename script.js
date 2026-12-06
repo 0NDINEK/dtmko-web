@@ -77,8 +77,9 @@
 
   // Ukázkový Katalog objektů ZPS: skutečné názvy z katalogu programu (katalog.js). Hvězdičky a výběr platí jen v ukázce.
   var kat = document.getElementById("katalog");
-  var katTlacitko = okno && okno.querySelector("[data-katalog]");
-  if (kat && katTlacitko && window.KATALOG_ZPS) {
+  var katTlacitka = okno ? [].slice.call(okno.querySelectorAll("[data-katalog]")) : [];
+  var otevrel = katTlacitka[0];
+  if (kat && katTlacitka.length && window.KATALOG_ZPS) {
     var seznam = document.getElementById("kat-seznam");
     var hledat = document.getElementById("kat-hledat");
     var napovedaKat = document.getElementById("kat-napoveda");
@@ -136,7 +137,7 @@
           posledni = [p].concat(posledni.filter(function (q) { return q !== p; })).slice(0, 8);
           zavri();
           document.getElementById("app-stav").textContent = "Kreslíte: " + p.nazev;
-          katTlacitko.focus();
+          if (otevrel) otevrel.focus();
         });
         li.appendChild(hv);
         li.appendChild(pol);
@@ -160,28 +161,65 @@
 
     function zavri() {
       kat.hidden = true;
-      katTlacitko.classList.remove("on");
-      katTlacitko.setAttribute("aria-expanded", "false");
+      katTlacitka.forEach(function (b) { b.classList.remove("on"); b.setAttribute("aria-expanded", "false"); });
     }
 
-    katTlacitko.addEventListener("click", function () {
-      if (!kat.hidden) { zavri(); return; }
-      kat.hidden = false;
-      katTlacitko.classList.add("on");
-      katTlacitko.setAttribute("aria-expanded", "true");
-      hledat.value = "";
-      prepniKartu(karta);
+    katTlacitka.forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (!kat.hidden) { zavri(); return; }
+        otevrel = b;
+        kat.hidden = false;
+        b.classList.add("on");
+        b.setAttribute("aria-expanded", "true");
+        hledat.value = "";
+        prepniKartu(karta);
+      });
     });
     kat.querySelectorAll("[data-karta]").forEach(function (b) {
       b.addEventListener("click", function () { prepniKartu(b.getAttribute("data-karta")); });
     });
     hledat.addEventListener("input", function () { seznam.scrollTop = 0; vykresli(); });
     // zavření klávesou Esc, klikem mimo okno katalogu nebo přepnutím záložky
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !kat.hidden) { zavri(); katTlacitko.focus(); } });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !kat.hidden) { zavri(); if (otevrel) otevrel.focus(); } });
     document.addEventListener("click", function (e) {
       if (kat.hidden) return;
       var cesta = e.composedPath ? e.composedPath() : [];
-      if (cesta.indexOf(kat) < 0 && cesta.indexOf(katTlacitko) < 0) zavri();
+      if (cesta.indexOf(kat) < 0 && !katTlacitka.some(function (b) { return cesta.indexOf(b) >= 0; })) zavri();
+    });
+  }
+
+  // Přepínač vzhledu tlačítek (Jen tlačítka / RIBBON) a karty a nástroje RIBBON menu v ukázkovém okně.
+  if (okno) {
+    var prepinac = document.querySelector(".vz-prep");
+    if (prepinac) {
+      prepinac.addEventListener("click", function (e) {
+        var t = e.target.closest("button[data-rezim]");
+        if (!t) return;
+        okno.setAttribute("data-vzhled", t.getAttribute("data-rezim"));
+        prepinac.querySelectorAll("button").forEach(function (b) {
+          b.classList.toggle("on", b === t);
+          b.setAttribute("aria-checked", String(b === t));
+        });
+      });
+    }
+    okno.addEventListener("click", function (e) {
+      var karta = e.target.closest("[data-rtab]");
+      if (karta) {
+        var klic = karta.getAttribute("data-rtab");
+        okno.querySelectorAll("[data-rtab]").forEach(function (b) {
+          b.classList.toggle("on", b === karta);
+          b.setAttribute("aria-selected", String(b === karta));
+        });
+        okno.querySelectorAll("[data-rpanel]").forEach(function (p) { p.classList.toggle("off", p.getAttribute("data-rpanel") !== klic); });
+        return;
+      }
+      var nastroj = e.target.closest("[data-nastroj]");
+      if (nastroj) {
+        var zapnuty = nastroj.classList.contains("on");
+        okno.querySelectorAll("[data-nastroj].on").forEach(function (b) { b.classList.remove("on"); });
+        if (!zapnuty) nastroj.classList.add("on");
+        document.getElementById("app-stav").textContent = zapnuty ? "Připraveno" : "Nástroj: " + nastroj.getAttribute("data-nastroj");
+      }
     });
   }
 })();
