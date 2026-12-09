@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://dtmko.cz/">
 <meta property="og:image" content="https://dtmko.cz/assets/logo.png">
 <link rel="canonical" href="https://dtmko.cz/">
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=23">
 </head>
 <body>
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
@@ -27,9 +27,9 @@
     <nav class="main" id="nav" aria-label="Hlavní nabídka">
       <a href="#postup">Postup</a>
       <a href="#funkce">Funkce</a>
-      <a href="#cad">CAD</a>
       <a href="#kontroly">Kontroly</a>
       <a href="#kompletka">Kompletka</a>
+      <a href="#cad">CAD</a>
       <a href="#novinky">Novinky</a>
       <a href="#planujeme">Plánujeme</a>
       <a href="#faq">Dotazy</a>
@@ -265,6 +265,55 @@
   </div>
 </section>
 
+<!-- ================= KONTROLY ================= -->
+<section id="kontroly">
+  <div class="wrap split">
+    <div>
+      <span class="kicker">Kontroly</span>
+      <h2>Chyby najdete dřív než IS DMVS</h2>
+      <p>Odmítnutý soubor znamená opravu a další odeslání. DTMko proto prověří data předem, podle kontrol IS DMVS a DTM Wiki.</p>
+      <ul class="ticks">
+        <li>Kolize, duplicity a napojení linií, volné konce hranic</li>
+        <li>Plochy odvozené z linií: malé plochy, chybějící nebo dva definiční body</li>
+        <li>3D obvod plochy a svislé úseky, třídy přesnosti, výšky</li>
+        <li>Kontrola i hotového JVF souboru a validace proti schématům XSD</li>
+        <li>Ke každému kódu kontroly je význam chyby a postup opravy</li>
+        <li>Chyby jsou červené, varování oranžová, kliknutím se vyberou na plánku</li>
+      </ul>
+      <div class="callout" style="margin-top:18px"><b>Kontroly programu nenahrazují oficiální kontroly IS DMVS.</b> Je vždy lepší vytvořit kontrolní podání.</div>
+    </div>
+    <div class="tv report" role="img" aria-label="Ukázka okna s výsledkem kontrol">
+      <div class="tv-title"><span>Kontrola před odesláním</span><span>ukázka</span></div>
+      <div class="th"><span></span><span>Kód</span><span>Nález</span></div>
+      <div class="tr err"><span class="c-err">●</span><b>3.3</b><span class="t">Linie končí uprostřed úseku jiné linie. Druhou linii rozdělte.</span></div>
+      <div class="tr err"><span class="c-err">●</span><b>4.3</b><span class="t">Plocha nemá definiční bod.</span></div>
+      <div class="tr err"><span class="c-err">●</span><b>4.8</b><span class="t">Ve styku linií se liší výška obvodu plochy.</span></div>
+      <div class="tr warn"><span class="c-warn">▲</span><b>3.7</b><span class="t">Volný konec hranice.</span></div>
+      <div class="tr warn"><span class="c-warn">▲</span><b>2.3</b><span class="t">Třída přesnosti ve výšce není vyplněná.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KOMPLETKA ================= -->
+<section id="kompletka" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Kompletka</span>
+      <h2>Jedno tlačítko, všechny přílohy</h2>
+      <p>Všechny výstupy zakázky skončí najednou v jedné složce a mají správné názvy souborů.</p>
+    </div>
+    <div class="tv files">
+      <div class="th"><span>Typ</span><span>Výstup</span><span>Obsah</span></div>
+      <div class="tr"><span class="ext">JVF</span><span>Změnový JVF</span><span>Nové, upravené a smazané objekty, JVF DTM 1.5.0.2</span></div>
+      <div class="tr"><span class="ext">SS</span><span>Seznam souřadnic</span><span>Souřadnice nových bodů v textovém souboru</span></div>
+      <div class="tr"><span class="ext">IB</span><span>Ověření homogenity</span><span>Ověření identických bodů v textovém souboru</span></div>
+      <div class="tr"><span class="ext">TZ</span><span>Technická zpráva</span><span>Word nebo PDF, doplněná z hlavičky</span></div>
+      <div class="tr"><span class="ext">MN</span><span>Kontrolní kresba</span><span>Měřický náčrt, PDF/A</span></div>
+    </div>
+    <div class="fname" aria-label="Příklad názvu souboru">SUBJ-<b>00000000</b>_<b>CZ020</b>_<b>00001</b>_<b>JVF</b>.jvf.xml &nbsp;·&nbsp; ID subjektu, kraj z RÚIAN, číslo zakázky, typ přílohy</div>
+  </div>
+</section>
+
 <!-- ================= CAD A KUBATURY ================= -->
 <section id="cad" class="cad-sec">
   <div class="wrap">
@@ -315,55 +364,6 @@
         <p>Tisk A4 až A0 v měřítku do PDF nebo na tiskárnu s popisovým polem. Import DXF, DGN a seznamu souřadnic, export DXF a DGN, mapy WMS jako podklad.</p>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ================= KONTROLY ================= -->
-<section id="kontroly">
-  <div class="wrap split">
-    <div>
-      <span class="kicker">Kontroly</span>
-      <h2>Chyby najdete dřív než IS DMVS</h2>
-      <p>Odmítnutý soubor znamená opravu a další odeslání. DTMko proto prověří data předem, podle kontrol IS DMVS a DTM Wiki.</p>
-      <ul class="ticks">
-        <li>Kolize, duplicity a napojení linií, volné konce hranic</li>
-        <li>Plochy odvozené z linií: malé plochy, chybějící nebo dva definiční body</li>
-        <li>3D obvod plochy a svislé úseky, třídy přesnosti, výšky</li>
-        <li>Kontrola i hotového JVF souboru a validace proti schématům XSD</li>
-        <li>Ke každému kódu kontroly je význam chyby a postup opravy</li>
-        <li>Chyby jsou červené, varování oranžová, kliknutím se vyberou na plánku</li>
-      </ul>
-      <div class="callout" style="margin-top:18px"><b>Kontroly programu nenahrazují oficiální kontroly IS DMVS.</b> Je vždy lepší vytvořit kontrolní podání.</div>
-    </div>
-    <div class="tv report" role="img" aria-label="Ukázka okna s výsledkem kontrol">
-      <div class="tv-title"><span>Kontrola před odesláním</span><span>ukázka</span></div>
-      <div class="th"><span></span><span>Kód</span><span>Nález</span></div>
-      <div class="tr err"><span class="c-err">●</span><b>3.3</b><span class="t">Linie končí uprostřed úseku jiné linie. Druhou linii rozdělte.</span></div>
-      <div class="tr err"><span class="c-err">●</span><b>4.3</b><span class="t">Plocha nemá definiční bod.</span></div>
-      <div class="tr err"><span class="c-err">●</span><b>4.8</b><span class="t">Ve styku linií se liší výška obvodu plochy.</span></div>
-      <div class="tr warn"><span class="c-warn">▲</span><b>3.7</b><span class="t">Volný konec hranice.</span></div>
-      <div class="tr warn"><span class="c-warn">▲</span><b>2.3</b><span class="t">Třída přesnosti ve výšce není vyplněná.</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= KOMPLETKA ================= -->
-<section id="kompletka" class="alt">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="kicker">Kompletka</span>
-      <h2>Jedno tlačítko, všechny přílohy</h2>
-      <p>Všechny výstupy zakázky skončí najednou v jedné složce a mají správné názvy souborů.</p>
-    </div>
-    <div class="tv files">
-      <div class="th"><span>Typ</span><span>Výstup</span><span>Obsah</span></div>
-      <div class="tr"><span class="ext">JVF</span><span>Změnový JVF</span><span>Nové, upravené a smazané objekty, JVF DTM 1.5.0.2</span></div>
-      <div class="tr"><span class="ext">SS</span><span>Seznam souřadnic</span><span>Souřadnice nových bodů v textovém souboru</span></div>
-      <div class="tr"><span class="ext">IB</span><span>Ověření homogenity</span><span>Ověření identických bodů v textovém souboru</span></div>
-      <div class="tr"><span class="ext">TZ</span><span>Technická zpráva</span><span>Word nebo PDF, doplněná z hlavičky</span></div>
-      <div class="tr"><span class="ext">MN</span><span>Kontrolní kresba</span><span>Měřický náčrt, PDF/A</span></div>
-    </div>
-    <div class="fname" aria-label="Příklad názvu souboru">SUBJ-<b>00000000</b>_<b>CZ020</b>_<b>00001</b>_<b>JVF</b>.jvf.xml &nbsp;·&nbsp; ID subjektu, kraj z RÚIAN, číslo zakázky, typ přílohy</div>
   </div>
 </section>
 

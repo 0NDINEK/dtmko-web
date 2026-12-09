@@ -479,6 +479,7 @@ footer .links a + a { border-left: 1px solid var(--line); margin-left: 14px; pad
 
 /* ---------- sekce CAD a kubatury ---------- */
 .cad-sec {
+  border-bottom: 1px solid var(--line);
   background:
     linear-gradient(color-mix(in srgb, var(--line) 75%, transparent) 1px, transparent 1px) 0 0 / 100% 48px,
     linear-gradient(90deg, color-mix(in srgb, var(--line) 75%, transparent) 1px, transparent 1px) 0 0 / 48px 100%;
