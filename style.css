@@ -188,7 +188,7 @@ nav.main a.dl:hover { background: var(--accent-dark); color: #fff; }
 /* horní lišta programu s piktogramy (assets/ikony, vykreslené z programu) */
 /* lišta i nástroje se zmenšují spolu s obrázkem (jednotky cqw = šířka obrázku), takže ikony zůstávají na jednom řádku */
 .hero figure { container-type: inline-size; min-width: 0; }
-.app-bar { display: flex; flex-wrap: nowrap; align-items: center; gap: 0 .1em; padding: .3em .35em; background: var(--bg); border-bottom: 1px solid var(--line); font-size: 11px; font-size: clamp(5.8px, 1.72cqw, 11px); }
+.app-bar { display: flex; flex-wrap: nowrap; align-items: center; gap: 0 .1em; padding: .3em .35em; background: var(--bg); border-bottom: 1px solid var(--line); font-size: 11px; font-size: clamp(5.3px, 1.66cqw, 11px); }
 .app-bar span, .app-bar button { display: inline-flex; align-items: center; gap: .28em; padding: .36em .27em; white-space: nowrap; }
 .app-bar .ik { width: 1.28em; height: 1.28em; }
 .app-bar button { font: inherit; color: inherit; background: transparent; border: 0; cursor: pointer; }
@@ -418,8 +418,8 @@ footer .links a + a { border-left: 1px solid var(--line); margin-left: 14px; pad
   footer .links a + a { margin-left: 12px; padding-left: 12px; }
 }
 
-/* užší okna: osm odkazů se do záhlaví nevejde, nabídka se sbalí pod tlačítko */
-@media (max-width: 880px) {
+/* užší okna: devět odkazů se do záhlaví nevejde, nabídka se sbalí pod tlačítko */
+@media (max-width: 1000px) {
   .menu-btn { display: block; margin-left: auto; }
   .top .theme { margin-left: 0; }
   nav.main { display: none; position: absolute; left: 0; right: 0; top: 44px; flex-direction: column; align-items: stretch; background: var(--bg); border-bottom: 1px solid var(--line); padding: 4px 0 8px; }
@@ -476,3 +476,36 @@ footer .links a + a { border-left: 1px solid var(--line); margin-left: 14px; pad
 .vz-prep span { margin-right: 4px; }
 .vz-prep button { font: inherit; color: var(--text); background: var(--btn); border: 1px solid var(--line); border-radius: var(--r); padding: 3px 10px; cursor: pointer; }
 .vz-prep button:hover, .vz-prep button.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-dark); }
+
+/* ---------- sekce CAD a kubatury ---------- */
+.cad-sec {
+  background:
+    linear-gradient(color-mix(in srgb, var(--line) 75%, transparent) 1px, transparent 1px) 0 0 / 100% 48px,
+    linear-gradient(90deg, color-mix(in srgb, var(--line) 75%, transparent) 1px, transparent 1px) 0 0 / 48px 100%;
+  background-color: var(--bg);
+}
+.kubatury { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 24px; align-items: center; background: var(--bg); border: 1px solid var(--line); border-top: 3px solid var(--accent); padding: 16px 18px; margin-bottom: 30px; }
+.kubatury h3 { font-size: 1.2rem; margin-bottom: .25em; color: var(--accent-dark); }
+.kub-lead { font-size: 15px; margin: 0; }
+.kubatury .ticks { margin-top: 10px; gap: 5px; }
+.kubatury .ticks li { font-size: 14px; }
+.rez { margin: 0; }
+.rez svg { width: 100%; height: auto; background: var(--card); border: 1px solid var(--line); }
+.rez figcaption { text-align: center; font-size: 12px; color: var(--muted); margin-top: 6px; }
+.r-vykop { fill: var(--edit); fill-opacity: .3; }
+.r-nasyp { fill: var(--new); fill-opacity: .3; }
+.r-rovina { fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-dasharray: 7 5; }
+.r-teren { fill: none; stroke: var(--canvas-line); stroke-width: 2.4; stroke-linejoin: round; }
+.r-body circle { fill: var(--card); stroke: var(--canvas-line); stroke-width: 1.6; }
+.r-popis { fill: var(--canvas-line); font: 700 19px var(--font); text-anchor: middle; }
+.r-pozn { fill: var(--accent); font: 15px var(--font); text-anchor: end; }
+.hero-cad { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 15px; margin: 0; }
+.hero-cad .stitek { background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 12px; padding: 1px 8px; }
+.app-cad svg { width: min(100%, 300px); margin: 0 auto 6px; }
+.app-cad p { margin: 0 auto; text-align: center; }
+.tin path { stroke: var(--canvas-line); stroke-opacity: .55; stroke-width: 1; stroke-linejoin: round; }
+.tin .t1 { fill: #3f8f5a; fill-opacity: .55; }
+.tin .t2 { fill: #8db84a; fill-opacity: .55; }
+.tin .t3 { fill: #e0b53a; fill-opacity: .6; }
+.tin .t4 { fill: #d9702f; fill-opacity: .65; }
+@media (max-width: 880px) { .kubatury { grid-template-columns: 1fr; padding: 16px 14px; gap: 16px; } .rez { width: 100%; max-width: 280px; justify-self: center; } }
