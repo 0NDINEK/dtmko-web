@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DTMko CAD – jednoduchý CAD zdarma s výpočtem kubatur</title>
+<meta name="description" content="Jednoduchý CAD pro geodety zdarma: kreslení, kóty a šrafy, model terénu (TIN) s vrstevnicemi a výpočet kubatur. Součást programu DTMko pro Windows.">
+<meta name="theme-color" content="#1673d1">
+<link rel="icon" href="favicon.ico">
+<meta property="og:title" content="DTMko CAD – výpočet kubatur">
+<meta property="og:description" content="Jednoduchý CAD zdarma s modelem terénu a výpočtem kubatur.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dtmko.cz/cad">
+<meta property="og:image" content="https://dtmko.cz/assets/logo.png">
+<link rel="canonical" href="https://dtmko.cz/cad">
+<link rel="stylesheet" href="style.css?v=24">
+</head>
+<body>
+<a class="skip" href="#obsah">Přeskočit na obsah</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="DTMko – úvodní stránka">
+      <img src="assets/logo.png" alt="" width="58" height="36">
+      <span><b>DTMko</b></span>
+    </a>
+    <div class="kam" role="navigation" aria-label="Část webu"><a href="./">DTM</a><a href="cad.html" class="on" aria-current="page">CAD</a></div>
+    <nav class="main" id="nav" aria-label="Hlavní nabídka">
+      <a href="#kubatury">Kubatury</a>
+      <a href="#kresleni">Kreslení</a>
+      <a href="#novinky">Novinky</a>
+      <a href="stahnout/Ondrovo-DTMko-Setup.exe" class="dl" download>Stáhnout</a>
+    </nav>
+    <button class="bar-btn theme" id="theme" type="button" aria-label="Přepnout světlý a tmavý vzhled" title="Světlý / tmavý vzhled">Vzhled ◐</button>
+    <button class="bar-btn menu-btn" id="menu-btn" type="button" aria-label="Nabídka" aria-expanded="false" aria-controls="nav">☰</button>
+  </div>
+</header>
+
+<main id="obsah">
+
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Jednoduchý CAD s <em>výpočtem kubatur</em></h1>
+      <p class="lead lead-free"><b>Zdarma, v programu DTMko.</b> Bez registrace a předplatného.</p>
+      <p class="lead lead-sub">Kreslení, kóty, šrafy a tisk bez JVF a směrnic. Z naměřených bodů vytvoříte model terénu a spočítáte kubaturu.</p>
+      <div class="cta">
+        <a class="btn primary" href="stahnout/Ondrovo-DTMko-Setup.exe" download>⬇ Stáhnout pro Windows <small>· instalátor</small></a>
+        <a class="btn ghost" href="#kubatury">Výpočet kubatur</a>
+      </div>
+      <p class="note">CAD je zatím rozpracovaný (WIP). Po instalaci ho zapnete v Nastavení → Vzhled. Výsledky si ověřujte.</p>
+    </div>
+    <figure style="margin:0">
+      <div class="app" id="ukazka-cad" role="group" aria-label="Ukázka CADu: výkres s kótami a šrafami, nebo model terénu s vrstevnicemi">
+        <div class="app-title"><img src="assets/logo.png" alt="" width="26" height="16"> Výkres – Ondrovo DTMko (CAD) <span class="wc"><i>—</i><i>☐</i><i>✕</i></span></div>
+        <div class="app-bar"><span><img class="ik ik-l" src="assets/ikony/zakazky.png" alt=""><img class="ik ik-d" src="assets/ikony/zakazky-tmava.png" alt="">Zakázky</span><span><img class="ik ik-l" src="assets/ikony/nova.png" alt=""><img class="ik ik-d" src="assets/ikony/nova-tmava.png" alt="">Nová</span><span><img class="ik ik-l" src="assets/ikony/ulozit.png" alt=""><img class="ik ik-d" src="assets/ikony/ulozit-tmava.png" alt="">Uložit</span><span><img class="ik ik-l" src="assets/ikony/nastaveni.png" alt=""><img class="ik ik-d" src="assets/ikony/nastaveni-tmava.png" alt="">Nastavení</span><i class="sep"></i><a href="./"><img class="ik ik-l" src="assets/ikony/udm.png" alt=""><img class="ik ik-d" src="assets/ikony/udm-tmava.png" alt="">ZPS</a><button type="button" class="on"><img class="ik ik-l" src="assets/ikony/cad.png" alt=""><img class="ik ik-d" src="assets/ikony/cad-tmava.png" alt="">CAD</button></div>
+        <div class="app-tools"><button type="button" class="on" data-cad="vykres" aria-pressed="true">Výkres s kótami</button><button type="button" data-cad="tin" aria-pressed="false">TIN a vrstevnice</button><i class="br"></i><span>Kreslení ▾</span><span>Editace ▾</span><span>Manipulace ▾</span><span>Kóty ▾</span><span>Šrafy ▾</span><span>Hladiny</span><span>Tisk</span></div>
+        <div class="wip"><span>WIP (work in progress) – záložka ještě není hotová</span></div>
+        <div class="app-body">
+          <div class="app-canvas cad-platno">
+            <div data-cadpohled="vykres"><svg viewBox="0 0 560 320" aria-hidden="true"><defs><pattern id="sraf" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="c-s" x1="0" y1="0" x2="0" y2="10"/></pattern></defs><path class="c-l" d="M40 60 L300 40 L330 220 L60 260 Z"/><path class="c-l" fill="url(#sraf)" style="fill:url(#sraf)" d="M110 110 L230 101 L238 180 L118 189 Z"/><circle class="c-l" cx="430" cy="110" r="46"/><path class="c-o" d="M384 110 H476 M430 64 V156"/><path class="c-d" d="M0 292 C140 270 260 300 560 262"/><path class="c-k" d="M38 34 L298 14 M40 60 L38 30 M300 40 L298 10"/><path class="c-k" d="M38 34 l12 -5 M38 34 l12 3 M298 14 l-12 -3 M298 14 l-12 5"/><text class="c-t" x="168" y="19" transform="rotate(-4.4 168 19)">26,08</text><path class="c-k" d="M430 110 L462 77 M462 77 H500"/><text class="c-t" x="470" y="72">R 4,60</text><text class="c-n" x="150" y="152">stavba</text><text class="c-n" x="250" y="226">plocha 512 m²</text></svg></div>
+            <div data-cadpohled="tin" class="off"><svg viewBox="0 0 560 320" aria-hidden="true"><g class="tin"><path class="t1" d="M40 250 L110 110 L200 265 Z"/><path class="t3" d="M110 110 L270 60 L200 265 Z"/><path class="t4" d="M270 60 L320 190 L200 265 Z"/><path class="t4" d="M270 60 L420 80 L320 190 Z"/><path class="t3" d="M420 80 L440 250 L320 190 Z"/><path class="t2" d="M320 190 L440 250 L200 265 Z"/><path class="t2" d="M420 80 L500 170 L440 250 Z"/></g><g class="vrs"><path d="M72 188 C130 196 160 226 188 242"/><path d="M92 147 C150 150 190 215 265 225 S390 224 468 208"/><path d="M165 93 C190 140 240 190 300 185 S420 150 478 146"/><path d="M230 72 C240 120 280 150 330 148 S400 110 440 100"/></g><text class="c-t" x="150" y="196">312</text><text class="c-t" x="250" y="146">313</text><text class="c-t" x="366" y="122">314</text><g class="m-pt"><circle cx="40" cy="250" r="4"/><circle cx="110" cy="110" r="4"/><circle cx="200" cy="265" r="4"/><circle cx="270" cy="60" r="4"/><circle cx="320" cy="190" r="4"/><circle cx="420" cy="80" r="4"/><circle cx="440" cy="250" r="4"/><circle cx="500" cy="170" r="4"/></g><g class="skala"><rect x="524" y="70" width="14" height="40" style="fill:#d9702f"/><rect x="524" y="110" width="14" height="40" style="fill:#e0b53a"/><rect x="524" y="150" width="14" height="40" style="fill:#8db84a"/><rect x="524" y="190" width="14" height="40" style="fill:#3f8f5a"/></g><text class="c-t" x="516" y="76" text-anchor="end">315 m</text><text class="c-t" x="516" y="232" text-anchor="end">311 m</text></svg></div>
+          </div>
+          <aside class="app-side"><h4>Hladiny</h4><dl><dt>Stavby</dt><dd>●</dd><dt>Hranice</dt><dd>●</dd><dt>Kóty</dt><dd>●</dd><dt>Šrafy</dt><dd>●</dd><dt>Terén</dt><dd>●</dd></dl></aside>
+        </div>
+        <div class="app-status"><span>Připraveno</span><span class="r">Zakázka CAD</span></div>
+      </div>
+      <figcaption class="app-caption">Ilustrace. Přepněte mezi výkresem a modelem terénu.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<section id="kubatury" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Kubatury</span>
+      <h2>Model terénu, vrstevnice a kubatury</h2>
+    </div>
+    <div class="kubatury">
+      <div>
+        <h3>Výpočet kubatur</h3>
+        <p class="kub-lead">Z naměřených bodů vytvoříte digitální model terénu a rovnou spočítáte kubaturu.</p>
+        <ul class="ticks">
+          <li><b>Model terénu (TIN)</b> z vybraných bodů a úseček, úsečky slouží jako zlomové hrany</li>
+          <li><b>Kubatura</b> proti vodorovné rovině nebo mezi dvěma povrchy, i jen uvnitř zadané hranice</li>
+          <li><b>Protokol do PDF</b> s barevným plánkem, řezy a seznamem souřadnic</li>
+          <li><b>Vrstevnice</b> s popisy výšek (zaoblené nebo lomené), dají se uložit do výkresu</li>
+          <li><b>Výškový gradient</b> se stupnicí a 3D povrch se stínováním</li>
+          <li><b>TIN jako povrch</b> i ve 2D plánku a v tisku do PDF</li>
+        </ul>
+      </div>
+      <figure class="rez">
+        <svg viewBox="0 0 400 240" role="img" aria-label="Ilustrační řez terénem: nad srovnávací rovinou výkop, pod ní násyp">
+          <path class="r-vykop" d="M86.7 140 L120 100 L180 80 L240 130 L249 140 Z"/>
+          <path class="r-nasyp" d="M20 140 L20 180 L70 160 L86.7 140 Z M249 140 L290 185 L340 170 L380 150 L380 140 Z"/>
+          <path class="r-rovina" d="M12 140 H388"/>
+          <path class="r-teren" d="M20 180 L70 160 L120 100 L180 80 L240 130 L290 185 L340 170 L380 150"/>
+          <g class="r-body"><circle cx="20" cy="180" r="4"/><circle cx="70" cy="160" r="4"/><circle cx="120" cy="100" r="4"/><circle cx="180" cy="80" r="4"/><circle cx="240" cy="130" r="4"/><circle cx="290" cy="185" r="4"/><circle cx="340" cy="170" r="4"/><circle cx="380" cy="150" r="4"/></g>
+          <text class="r-popis" x="166" y="122">výkop</text>
+          <text class="r-popis" x="292" y="162">násyp</text>
+          <text class="r-pozn" x="390" y="132">srovnávací rovina</text>
+        </svg>
+        <figcaption>Ilustrační řez terénem</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="kresleni">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Kreslení</span>
+      <h2>Co v CADu nakreslíte</h2>
+    </div>
+    <div class="grid">
+
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></div>
+        <h3>Kreslení</h3>
+        <p>Čáry, polygony, obdélníky, kružnice, oblouky, body, texty, plochy, bloky a značky. Hladiny, úchopy, 3D pohled, Zpět a Vpřed.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7v10M20 7v10M4 12h16M7 9l-3 3 3 3M17 9l3 3-3 3"/></svg></div>
+        <h3>Kóty a šrafy</h3>
+        <p>Délkové kóty, poloměr, průměr a úhel, okótování celé čáry. Šrafy a výplně klikem dovnitř obrysu a popis plochy s výměrou.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6"/><rect x="4" y="9" width="16" height="8" rx="1"/><path d="M7 14h10v7H7z"/></svg></div>
+        <h3>Tisk a výměna dat</h3>
+        <p>Tisk A4 až A0 v měřítku do PDF nebo na tiskárnu s popisovým polem. Import DXF, DGN a seznamu souřadnic, export DXF a DGN, mapy WMS jako podklad.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="3"/><path d="M14 4h6v6h-6zM3 17h3M10 17h4M18 17h3"/></svg></div>
+        <h3>Značky a typy čar</h3>
+        <p>Knihovna značek z buněk MicroStationu (.cel) s hledáním a náhledem a typy čar z knihoven (.rsc). Texty v typech čar se zatím nekreslí.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4-8 4z"/><path d="M4 13l8 4 8-4"/></svg></div>
+        <h3>Referenční výkresy</h3>
+        <p>DXF, DWG a DGN (V7 i V8) jako podklad s přichytáváním. Výkres jde skrýt, zešedit nebo odpojit.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6l2 2h10v10H3z"/></svg></div>
+        <h3>Zakázky CAD</h3>
+        <p>Zakázky CAD jsou oddělené od zakázek DTM, v jedné složce mohou být obě.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NOVINKY ================= -->
+<section id="novinky" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Novinky</span>
+      <h2>Co je nového</h2>
+      <p>Aktualizace vycházejí, když přijde návrh na změnu nebo kvůli opravě chyby. Máte návrh na změnu? <a href="mailto:info@dtmko.cz">Napište nám.</a></p>
+    </div>
+    <div class="news">
+      <article>
+        <time datetime="2026-12-12">12. 12. 2026</time>
+        <div>
+          <ul>
+            <li>Knihovna značek z buněk MicroStationu (.cel) a typy čar z knihoven (.rsc). Texty v typech čar se zatím nekreslí.</li>
+            <li>Vrstevnice s popisy výšek a výškový gradient se stupnicí.</li>
+            <li>TIN jako povrch i ve 2D plánku a v tisku do PDF.</li>
+            <li>Kóty: měřítko podle výkresu nebo pevné, kóta bez vynášecích čar.</li>
+          </ul>
+        </div>
+      </article>
+      <article>
+        <time datetime="2026-12-10">10. 12. 2026</time>
+        <div>
+          <ul>
+            <li><b>Výpočet kubatur:</b> model terénu (TIN), kubatura proti rovině nebo mezi dvěma povrchy, protokol do PDF s plánkem a řezy a 3D povrch.</li>
+            <li><b>Referenční výkresy DWG a DGN V8</b> vedle DXF a DGN V7, včetně vyplněných ploch.</li>
+            <li>Export do DXF R12 až R2018 a DGN V7 nebo V8. Formát DWG program nezapisuje.</li>
+          </ul>
+        </div>
+      </article>
+      <article>
+        <time datetime="2026-12-09">8.–9. 12. 2026</time>
+        <div>
+          <ul>
+            <li><b>Nová záložka CAD:</b> kreslení bez JVF a směrnic s kótami, šrafami, hladinami a tiskem do PDF.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <strong style="color:var(--text)">Ondrovo DTMko</strong><br>
+      Jednoduchý CAD pro geodety · © 2026 · <a href="https://dtmko.cz/cad">dtmko.cz</a>
+    </div>
+    <div class="links">
+      <a href="./">DTM</a>
+      <a href="cad.html">CAD</a>
+      <a href="stahnout/Ondrovo-DTMko-Setup.exe" download>Stáhnout</a>
+      <a href="mailto:info@dtmko.cz">info@dtmko.cz</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js?v=10"></script>
+</body>
+</html>

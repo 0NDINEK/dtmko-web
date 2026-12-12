@@ -222,4 +222,19 @@
       }
     });
   }
+
+  // Ukázkové okno na stránce CAD: přepínání mezi výkresem a modelem terénu.
+  var cadOkno = document.getElementById("ukazka-cad");
+  if (cadOkno) {
+    cadOkno.addEventListener("click", function (e) {
+      var t = e.target.closest("button[data-cad]");
+      if (!t) return;
+      var klic = t.getAttribute("data-cad");
+      cadOkno.querySelectorAll("button[data-cad]").forEach(function (b) {
+        b.classList.toggle("on", b === t);
+        b.setAttribute("aria-pressed", String(b === t));
+      });
+      cadOkno.querySelectorAll("[data-cadpohled]").forEach(function (v) { v.classList.toggle("off", v.getAttribute("data-cadpohled") !== klic); });
+    });
+  }
 })();

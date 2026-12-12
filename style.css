@@ -432,16 +432,15 @@ footer .links a + a { border-left: 1px solid var(--line); margin-left: 14px; pad
 @media print { .top, .cta, .menu-btn { display: none; } }
 
 /* ---------- přepínač vzhledu tlačítek: Jen tlačítka / RIBBON (piktogramy z programu, assets/ikony/rb-*.png) ---------- */
-:root { --sp-plna: url(assets/ikony/rb-plna-svetla.png); --sp-mene: url(assets/ikony/rb-mene-svetla.png); }
-:root[data-theme="dark"] { --sp-plna: url(assets/ikony/rb-plna-tmava.png); --sp-mene: url(assets/ikony/rb-mene-tmava.png); }
+:root { --sp-plna: url(assets/ikony/rb-plna-svetla.png); }
+:root[data-theme="dark"] { --sp-plna: url(assets/ikony/rb-plna-tmava.png); }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --sp-plna: url(assets/ikony/rb-plna-tmava.png); --sp-mene: url(assets/ikony/rb-mene-tmava.png); }
+  :root:not([data-theme="light"]) { --sp-plna: url(assets/ikony/rb-plna-tmava.png); }
 }
 .app[data-vzhled="tlacitka"] .only-ribbon { display: none; }
 .app:not([data-vzhled="tlacitka"]) .only-classic { display: none; }
 .ri { display: inline-block; flex: none; --n: 61; background-repeat: no-repeat; background-size: calc(var(--n) * 100%) 100%; background-position: calc(var(--i) * 100% / (var(--n) - 1)) 0; }
 .app[data-vzhled="ribbon"] .ri { background-image: var(--sp-plna); }
-.app[data-vzhled="ribbon_mene"] .ri { background-image: var(--sp-mene); }
 .app-ribbon { background: var(--bg); border-bottom: 1px solid var(--line); font-size: 10px; font-size: clamp(5.4px, 1.5cqw, 10px); }
 .rb-tabs { display: flex; gap: 1px; padding: .35em .4em 0; border-bottom: 1px solid var(--line); overflow: hidden; }
 .rb-tabs button { font: inherit; color: var(--muted); background: var(--bg-2); border: 1px solid var(--line); border-bottom: 0; border-radius: var(--r) var(--r) 0 0; padding: .3em .8em; margin-bottom: -1px; cursor: pointer; white-space: nowrap; }
@@ -510,3 +509,32 @@ footer .links a + a { border-left: 1px solid var(--line); margin-left: 14px; pad
 .tin .t3 { fill: #e0b53a; fill-opacity: .6; }
 .tin .t4 { fill: #d9702f; fill-opacity: .65; }
 @media (max-width: 880px) { .kubatury { grid-template-columns: 1fr; padding: 16px 14px; gap: 16px; } .rez { width: 100%; max-width: 280px; justify-self: center; } }
+
+/* ---------- přepínač částí webu DTM / CAD ---------- */
+.kam { display: inline-flex; flex: none; border: 1px solid var(--line); margin-right: 10px; }
+.kam a { padding: 3px 12px; font-size: 13px; font-weight: 700; text-decoration: none; color: var(--text); background: var(--btn); }
+.kam a:hover { background: var(--accent-soft); color: var(--accent-dark); }
+.kam a.on { background: var(--accent); color: var(--on-accent); }
+.top .brand { margin-right: 4px; }
+/* ukázkové okno na stránce CAD */
+#ukazka-cad .app-bar a { display: inline-flex; align-items: center; gap: .28em; padding: .36em .27em; color: var(--text); text-decoration: none; white-space: nowrap; }
+#ukazka-cad .app-bar a:hover { background: var(--accent-soft); color: var(--accent-dark); }
+.cad-platno { display: grid; }
+.cad-platno > div { grid-area: 1 / 1; }
+.cad-platno > div.off { visibility: hidden; }
+.cad-platno svg { width: 100%; height: auto; }
+.c-l { fill: none; stroke: var(--canvas-line); stroke-width: 1.8; stroke-linejoin: round; }
+.c-o { fill: none; stroke: var(--canvas-line); stroke-opacity: .45; stroke-width: 1; stroke-dasharray: 12 4 2 4; }
+.c-s { stroke: var(--canvas-line); stroke-opacity: .45; stroke-width: 1.4; }
+.c-d { fill: none; stroke: var(--edit); stroke-width: 2; stroke-dasharray: 10 5; }
+.c-k { fill: none; stroke: var(--accent); stroke-width: 1.3; }
+.c-t { fill: var(--canvas-line); font: 600 13px var(--font); }
+.c-n { fill: var(--canvas-line); fill-opacity: .75; font: 12px var(--font); }
+.vrs path { fill: none; stroke: var(--canvas-line); stroke-width: 1.3; }
+/* úzký telefon: název vedle loga se skryje (je i v logu), ať se vejde přepínač DTM / CAD */
+.top .theme { white-space: nowrap; }
+@media (max-width: 520px) {
+  .top .brand span { display: none; }
+  .kam { margin-right: 0; }
+  .kam a { padding: 4px 11px; }
+}
