@@ -439,7 +439,7 @@ footer .links a + a { border-left: 1px solid var(--line); margin-left: 14px; pad
 }
 .app[data-vzhled="tlacitka"] .only-ribbon { display: none; }
 .app:not([data-vzhled="tlacitka"]) .only-classic { display: none; }
-.ri { display: inline-block; flex: none; --n: 61; background-repeat: no-repeat; background-size: calc(var(--n) * 100%) 100%; background-position: calc(var(--i) * 100% / (var(--n) - 1)) 0; }
+.ri { display: inline-block; flex: none; --n: 102; background-repeat: no-repeat; background-size: calc(var(--n) * 100%) 100%; background-position: calc(var(--i) * 100% / (var(--n) - 1)) 0; }
 .app[data-vzhled="ribbon"] .ri { background-image: var(--sp-plna); }
 .app-ribbon { background: var(--bg); border-bottom: 1px solid var(--line); font-size: 10px; font-size: clamp(5.4px, 1.5cqw, 10px); }
 .rb-tabs { display: flex; gap: 1px; padding: .35em .4em 0; border-bottom: 1px solid var(--line); overflow: hidden; }
@@ -538,3 +538,5 @@ footer .links a + a { border-left: 1px solid var(--line); margin-left: 14px; pad
   .kam { margin-right: 0; }
   .kam a { padding: 4px 11px; }
 }
+.cad-prep { margin-top: 10px; }
+#ukazka-cad .app-side h4 .ri { width: 14px; height: 14px; vertical-align: -3px; margin-right: 5px; }

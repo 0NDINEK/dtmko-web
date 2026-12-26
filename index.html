@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://dtmko.cz/">
 <meta property="og:image" content="https://dtmko.cz/assets/logo.png">
 <link rel="canonical" href="https://dtmko.cz/">
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=25">
 </head>
 <body>
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
@@ -60,22 +60,18 @@
     </div>
 
     <figure style="margin:0">
-      <div class="app" id="ukazka" data-vzhled="tlacitka" role="group" aria-label="Ukázka okna programu: záložky ZPS, UDM, CAD, Výpočty a Weby DTM a Katalog objektů ZPS jdou rozkliknout">
+      <div class="app" id="ukazka" data-vzhled="ribbon" role="group" aria-label="Ukázka okna programu: záložky ZPS, CAD, Výpočty a Weby DTM, karty ribbonu a Katalog objektů ZPS jdou rozkliknout">
         <div class="app-title"><img src="assets/logo.png" alt="" width="26" height="16"> 00424 – Ondrovo DTMko (JVF DTM 1.5.0.2) <span class="wc"><i>—</i><i>☐</i><i>✕</i></span></div>
         <div class="app-bar">
           <span><img class="ik ik-l" src="assets/ikony/zakazky.png" alt=""><img class="ik ik-d" src="assets/ikony/zakazky-tmava.png" alt="">Zakázky</span><span><img class="ik ik-l" src="assets/ikony/nova.png" alt=""><img class="ik ik-d" src="assets/ikony/nova-tmava.png" alt="">Nová</span><span><img class="ik ik-l" src="assets/ikony/ulozit.png" alt=""><img class="ik ik-d" src="assets/ikony/ulozit-tmava.png" alt="">Uložit</span><span><img class="ik ik-l" src="assets/ikony/ukoncit.png" alt=""><img class="ik ik-d" src="assets/ikony/ukoncit-tmava.png" alt="">Ukončit</span><span><img class="ik ik-l" src="assets/ikony/nastaveni.png" alt=""><img class="ik ik-d" src="assets/ikony/nastaveni-tmava.png" alt="">Nastavení</span><span><img class="ik ik-l" src="assets/ikony/napoveda.png" alt=""><img class="ik ik-d" src="assets/ikony/napoveda-tmava.png" alt="">Nápověda</span>
-          <i class="sep"></i><button type="button" class="on" data-view="zps" aria-pressed="true"><img class="ik ik-l" src="assets/ikony/udm.png" alt=""><img class="ik ik-d" src="assets/ikony/udm-tmava.png" alt="">ZPS</button><button type="button" data-view="udm" aria-pressed="false">UDM</button><button type="button" data-view="cad" aria-pressed="false"><img class="ik ik-l" src="assets/ikony/cad.png" alt=""><img class="ik ik-d" src="assets/ikony/cad-tmava.png" alt="">CAD</button><button type="button" data-view="vypocty" aria-pressed="false"><img class="ik ik-l" src="assets/ikony/vypocty.png" alt=""><img class="ik ik-d" src="assets/ikony/vypocty-tmava.png" alt="">Výpočty</button><button type="button" data-view="weby" aria-pressed="false"><img class="ik ik-l" src="assets/ikony/portal.png" alt=""><img class="ik ik-d" src="assets/ikony/portal-tmava.png" alt="">Weby DTM</button>
+          <i class="sep"></i><button type="button" class="on" data-view="zps" aria-pressed="true"><img class="ik ik-l" src="assets/ikony/udm.png" alt=""><img class="ik ik-d" src="assets/ikony/udm-tmava.png" alt="">ZPS</button><button type="button" data-view="cad" aria-pressed="false"><img class="ik ik-l" src="assets/ikony/cad.png" alt=""><img class="ik ik-d" src="assets/ikony/cad-tmava.png" alt="">CAD</button><button type="button" data-view="vypocty" aria-pressed="false"><img class="ik ik-l" src="assets/ikony/vypocty.png" alt=""><img class="ik ik-d" src="assets/ikony/vypocty-tmava.png" alt="">Výpočty</button><button type="button" data-view="weby" aria-pressed="false"><img class="ik ik-l" src="assets/ikony/portal.png" alt=""><img class="ik ik-d" src="assets/ikony/portal-tmava.png" alt="">Weby DTM</button>
         </div>
         <div class="app-views">
         <div class="app-view" data-pohled="zps">
-        <div class="app-tools only-classic">
-          <button type="button" data-katalog aria-expanded="false" aria-controls="katalog">Katalog objektů ZPS ▾</button><span>Údaje zakázky</span><span>Načíst data (JVF)</span><span>Importovat body</span><span>Výstupy ▾</span><i class="br"></i>
-          <span>Kreslení ▾</span><span>Editace ▾</span><span>Manipulace ▾</span><span>Speciální funkce ▾</span><span>Načíst chyby</span><span>Tabulka souřadnic</span>
-        </div>
         <div class="app-ribbon only-ribbon">
           <div class="rb-tabs" role="tablist" aria-label="Karty RIBBON menu"><button type="button" role="tab" class="on" data-rtab="kresleni" aria-selected="true">Kreslení</button><button type="button" role="tab" class="" data-rtab="editace" aria-selected="false">Editace</button><button type="button" role="tab" class="" data-rtab="manipulace" aria-selected="false">Manipulace</button><button type="button" role="tab" class="" data-rtab="funkce" aria-selected="false">Speciální funkce</button><button type="button" role="tab" class="" data-rtab="data" aria-selected="false">Data a výstupy</button><button type="button" role="tab" class="" data-rtab="zobrazeni" aria-selected="false">Zobrazení</button></div>
           <div class="rb-quick"><button type="button" class="rb-q"><i class="ri s" style="--i:0"></i><span>Zpět</span></button><button type="button" class="rb-q"><i class="ri s" style="--i:1"></i><span>Vpřed</span></button><button type="button" class="rb-q"><i class="ri s" style="--i:2"></i><span>Výběr</span></button><button type="button" class="rb-q"><i class="ri s" style="--i:3"></i><span>Smazat</span></button><i class="sep"></i><button type="button" class="rb-q" title="Přiblížit vše" aria-label="Přiblížit vše"><i class="ri s" style="--i:4"></i></button><button type="button" class="rb-q" title="Přiblížit" aria-label="Přiblížit"><i class="ri s" style="--i:5"></i></button><button type="button" class="rb-q" title="Oddálit" aria-label="Oddálit"><i class="ri s" style="--i:6"></i></button><i class="sep"></i><button type="button" class="rb-q"><i class="ri s" style="--i:7"></i><span>2D</span></button><button type="button" class="rb-q"><i class="ri s" style="--i:8"></i><span>3D</span></button><span class="rb-sum">Nových 3 · Upravených 1 · Smazaných 1</span></div>
-          <div class="rb-band"><div class="rb-grp rb-fix"><div class="rb-btns"><div class="rb-st"><button type="button" class="rb-m" data-katalog aria-expanded="false" aria-controls="katalog"><i class="ri s" style="--i:9"></i><span>Katalog objektů ZPS ▾</span></button><button type="button" class="rb-m" data-nastroj="Úroveň"><span class="rb-bez">Úroveň ▾</span></button><button type="button" class="rb-m" data-nastroj="Pořízení"><span class="rb-bez">Pořízení ▾</span></button></div></div><b class="rb-gn">Typ objektu</b></div><div class="rb-panel" data-rpanel="kresleni"><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Polylinie"><i class="ri" style="--i:10"></i><span>Polylinie</span></button><button type="button" class="rb-v" data-nastroj="Polygon"><i class="ri" style="--i:11"></i><span>Polygon</span></button><button type="button" class="rb-v" data-nastroj="Úsečka"><i class="ri" style="--i:12"></i><span>Úsečka</span></button></div><b class="rb-gn">Linie</b></div><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Bodový objekt"><i class="ri" style="--i:13"></i><span>Bodový objekt</span></button><button type="button" class="rb-v" data-nastroj="Podrobný bod"><i class="ri" style="--i:14"></i><span>Podrobný bod</span></button><button type="button" class="rb-v" data-nastroj="Výškový bod"><i class="ri" style="--i:15"></i><span>Výškový bod</span></button></div><b class="rb-gn">Body</b></div><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Textové pole"><i class="ri" style="--i:16"></i><span>Textové pole</span></button></div><b class="rb-gn">Náčrt</b></div></div><div class="rb-panel off" data-rpanel="editace"><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Upravit vrcholy"><i class="ri" style="--i:17"></i><span>Upravit vrcholy</span></button><div class="rb-st"><button type="button" class="rb-m" data-nastroj="Vložit"><i class="ri s" style="--i:18"></i><span>Vložit</span></button><button type="button" class="rb-m" data-nastroj="Odstranit"><i class="ri s" style="--i:19"></i><span>Odstranit</span></button></div></div><b class="rb-gn">Vrcholy</b></div><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Rovnoběžný posun"><i class="ri" style="--i:20"></i><span>Rovnoběžný posun</span></button><div class="rb-st"><button type="button" class="rb-m" data-nastroj="Prodloužit"><i class="ri s" style="--i:21"></i><span>Prodloužit</span></button><button type="button" class="rb-m" data-nastroj="K elementu"><i class="ri s" style="--i:22"></i><span>K elementu</span></button></div></div><b class="rb-gn">Prodloužení a posun</b></div><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Atributy"><i class="ri" style="--i:23"></i><span>Atributy</span></button><button type="button" class="rb-v" data-nastroj="Souřadnice a číslo"><i class="ri" style="--i:24"></i><span>Souřadnice a číslo</span></button></div><b class="rb-gn">Atributy</b></div></div><div class="rb-panel off" data-rpanel="manipulace"><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Přesunout"><i class="ri" style="--i:25"></i><span>Přesunout</span></button><button type="button" class="rb-v" data-nastroj="Kopírovat"><i class="ri" style="--i:26"></i><span>Kopírovat</span></button><div class="rb-st"><button type="button" class="rb-m" data-nastroj="Otočit"><i class="ri s" style="--i:27"></i><span>Otočit</span></button><button type="button" class="rb-m" data-nastroj="Velikost"><i class="ri s" style="--i:28"></i><span>Velikost</span></button></div></div><b class="rb-gn">Přesun a tvar</b></div><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Smazat element"><i class="ri" style="--i:29"></i><span>Smazat element</span></button><div class="rb-st"><button type="button" class="rb-m" data-nastroj="Podrobný bod"><i class="ri s" style="--i:30"></i><span>Podrobný bod</span></button></div></div><b class="rb-gn">Mazání</b></div><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Převzít typ"><i class="ri" style="--i:31"></i><span>Převzít typ</span></button><button type="button" class="rb-v" data-nastroj="Změnit typ"><i class="ri" style="--i:32"></i><span>Změnit typ</span></button></div><b class="rb-gn">Typ prvku</b></div></div><div class="rb-panel off" data-rpanel="funkce"><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Spočítat průsečíky"><i class="ri" style="--i:33"></i><span>Spočítat průsečíky</span></button><button type="button" class="rb-v" data-nastroj="Rozložit nové"><i class="ri" style="--i:34"></i><span>Rozložit nové</span></button><button type="button" class="rb-v" data-nastroj="Hromadné vyplnění"><i class="ri" style="--i:35"></i><span>Hromadné vyplnění</span></button></div><b class="rb-gn">Zpracování</b></div><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Měření vzdáleností"><i class="ri" style="--i:36"></i><span>Měření vzdáleností</span></button><button type="button" class="rb-v" data-nastroj="Vyhledat adresu"><i class="ri" style="--i:37"></i><span>Vyhledat adresu</span></button></div><b class="rb-gn">Pomůcky</b></div><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Generovat oblast změny"><i class="ri" style="--i:38"></i><span>Generovat oblast změny</span></button></div><b class="rb-gn">Oblast změny</b></div></div><div class="rb-panel off" data-rpanel="data"><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Načíst data JVF"><i class="ri" style="--i:40"></i><span>Načíst data JVF</span></button><button type="button" class="rb-v" data-nastroj="Importovat body"><i class="ri" style="--i:41"></i><span>Importovat body</span></button><button type="button" class="rb-v" data-nastroj="Tabulka souřadnic"><i class="ri" style="--i:42"></i><span>Tabulka souřadnic</span></button></div><b class="rb-gn">Načtení a import</b></div><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Zkontrolovat zakázku"><i class="ri" style="--i:43"></i><span>Zkontrolovat zakázku</span></button><button type="button" class="rb-v" data-nastroj="Načíst chyby"><i class="ri" style="--i:44"></i><span>Načíst chyby</span></button></div><b class="rb-gn">Kontrola</b></div><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Export JVF"><i class="ri" style="--i:45"></i><span>Export JVF</span></button><button type="button" class="rb-v" data-nastroj="Technická zpráva"><i class="ri" style="--i:46"></i><span>Technická zpráva</span></button><button type="button" class="rb-v" data-nastroj="Kompletka"><i class="ri" style="--i:48"></i><span>Kompletka</span></button></div><b class="rb-gn">Výstupy</b></div></div><div class="rb-panel off" data-rpanel="zobrazeni"><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Objekty ZPS"><i class="ri" style="--i:49"></i><span>Objekty ZPS</span></button></div><b class="rb-gn">Tabulky</b></div><div class="rb-grp"><div class="rb-btns"><div class="rb-st"><label class="rb-chk"><input type="checkbox"> Ortofoto</label><label class="rb-chk"><input type="checkbox"> Katastr</label><label class="rb-chk"><input type="checkbox"> Přesnost hranic</label><label class="rb-chk"><input type="checkbox"> ZPS plochy</label></div></div><b class="rb-gn">Podklady z map (WMS)</b></div><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Čísla bodů"><i class="ri" style="--i:50"></i><span>Čísla bodů</span></button><button type="button" class="rb-v" data-nastroj="Výšky bodů"><i class="ri" style="--i:51"></i><span>Výšky bodů</span></button><button type="button" class="rb-v" data-nastroj="Kódy bodů"><i class="ri" style="--i:52"></i><span>Kódy bodů</span></button></div><b class="rb-gn">Popisky bodů</b></div></div></div>
+          <div class="rb-band"><div class="rb-grp rb-fix"><div class="rb-btns"><div class="rb-st"><button type="button" class="rb-m" data-katalog aria-expanded="false" aria-controls="katalog"><i class="ri s" style="--i:9"></i><span>Katalog objektů ZPS ▾</span></button><button type="button" class="rb-m" data-nastroj="Úroveň"><span class="rb-bez">Úroveň ▾</span></button><button type="button" class="rb-m" data-nastroj="Pořízení"><span class="rb-bez">Pořízení ▾</span></button></div></div><b class="rb-gn">Typ objektu</b></div><div class="rb-panel" data-rpanel="kresleni"><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Polylinie"><i class="ri" style="--i:10"></i><span>Polylinie</span></button><button type="button" class="rb-v" data-nastroj="Polygon"><i class="ri" style="--i:11"></i><span>Polygon</span></button><button type="button" class="rb-v" data-nastroj="Úsečka"><i class="ri" style="--i:12"></i><span>Úsečka</span></button></div><b class="rb-gn">Linie</b></div><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Bodový objekt"><i class="ri" style="--i:13"></i><span>Bodový objekt</span></button><button type="button" class="rb-v" data-nastroj="Podrobný bod"><i class="ri" style="--i:14"></i><span>Podrobný bod</span></button><button type="button" class="rb-v" data-nastroj="Výškový bod"><i class="ri" style="--i:15"></i><span>Výškový bod</span></button></div><b class="rb-gn">Body</b></div><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Textové pole"><i class="ri" style="--i:16"></i><span>Textové pole</span></button></div><b class="rb-gn">Náčrt</b></div></div><div class="rb-panel off" data-rpanel="editace"><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Upravit vrcholy"><i class="ri" style="--i:17"></i><span>Upravit vrcholy</span></button><div class="rb-st"><button type="button" class="rb-m" data-nastroj="Vložit"><i class="ri s" style="--i:18"></i><span>Vložit</span></button><button type="button" class="rb-m" data-nastroj="Odstranit"><i class="ri s" style="--i:19"></i><span>Odstranit</span></button></div></div><b class="rb-gn">Vrcholy</b></div><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Rovnoběžný posun"><i class="ri" style="--i:20"></i><span>Rovnoběžný posun</span></button><div class="rb-st"><button type="button" class="rb-m" data-nastroj="Prodloužit"><i class="ri s" style="--i:21"></i><span>Prodloužit</span></button><button type="button" class="rb-m" data-nastroj="K elementu"><i class="ri s" style="--i:22"></i><span>K elementu</span></button></div></div><b class="rb-gn">Prodloužení a posun</b></div><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Atributy"><i class="ri" style="--i:23"></i><span>Atributy</span></button><button type="button" class="rb-v" data-nastroj="Souřadnice a číslo"><i class="ri" style="--i:24"></i><span>Souřadnice a číslo</span></button></div><b class="rb-gn">Atributy</b></div></div><div class="rb-panel off" data-rpanel="manipulace"><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Přesunout"><i class="ri" style="--i:25"></i><span>Přesunout</span></button><button type="button" class="rb-v" data-nastroj="Kopírovat"><i class="ri" style="--i:26"></i><span>Kopírovat</span></button><div class="rb-st"><button type="button" class="rb-m" data-nastroj="Otočit"><i class="ri s" style="--i:27"></i><span>Otočit</span></button><button type="button" class="rb-m" data-nastroj="Velikost"><i class="ri s" style="--i:28"></i><span>Velikost</span></button></div></div><b class="rb-gn">Přesun a tvar</b></div><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Smazat element"><i class="ri" style="--i:29"></i><span>Smazat element</span></button><div class="rb-st"><button type="button" class="rb-m" data-nastroj="Podrobný bod"><i class="ri s" style="--i:30"></i><span>Podrobný bod</span></button></div></div><b class="rb-gn">Mazání</b></div><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Převzít typ"><i class="ri" style="--i:31"></i><span>Převzít typ</span></button><button type="button" class="rb-v" data-nastroj="Změnit typ"><i class="ri" style="--i:32"></i><span>Změnit typ</span></button></div><b class="rb-gn">Typ prvku</b></div></div><div class="rb-panel off" data-rpanel="funkce"><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Spočítat průsečíky"><i class="ri" style="--i:33"></i><span>Spočítat průsečíky</span></button><button type="button" class="rb-v" data-nastroj="Rozložit nové"><i class="ri" style="--i:34"></i><span>Rozložit nové</span></button><button type="button" class="rb-v" data-nastroj="Hromadné vyplnění"><i class="ri" style="--i:35"></i><span>Hromadné vyplnění</span></button></div><b class="rb-gn">Zpracování</b></div><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Měření vzdáleností"><i class="ri" style="--i:36"></i><span>Měření vzdáleností</span></button><button type="button" class="rb-v" data-nastroj="Vyhledat adresu"><i class="ri" style="--i:37"></i><span>Vyhledat adresu</span></button></div><b class="rb-gn">Pomůcky</b></div><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Generovat oblast změny"><i class="ri" style="--i:38"></i><span>Generovat oblast změny</span></button></div><b class="rb-gn">Oblast změny</b></div></div><div class="rb-panel off" data-rpanel="data"><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Načíst data JVF"><i class="ri" style="--i:40"></i><span>Načíst data JVF</span></button><button type="button" class="rb-v" data-nastroj="Výřez z DTM"><i class="ri" style="--i:92"></i><span>Výřez z DTM</span></button><button type="button" class="rb-v" data-nastroj="Importovat body"><i class="ri" style="--i:41"></i><span>Importovat body</span></button></div><b class="rb-gn">Načtení a import</b></div><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Zkontrolovat zakázku"><i class="ri" style="--i:43"></i><span>Zkontrolovat zakázku</span></button><button type="button" class="rb-v" data-nastroj="Načíst chyby"><i class="ri" style="--i:44"></i><span>Načíst chyby</span></button></div><b class="rb-gn">Kontrola</b></div><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Export JVF"><i class="ri" style="--i:45"></i><span>Export JVF</span></button><button type="button" class="rb-v" data-nastroj="Technická zpráva"><i class="ri" style="--i:46"></i><span>Technická zpráva</span></button><button type="button" class="rb-v" data-nastroj="Kompletka"><i class="ri" style="--i:48"></i><span>Kompletka</span></button></div><b class="rb-gn">Výstupy</b></div></div><div class="rb-panel off" data-rpanel="zobrazeni"><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Objekty ZPS"><i class="ri" style="--i:49"></i><span>Objekty ZPS</span></button></div><b class="rb-gn">Tabulky</b></div><div class="rb-grp"><div class="rb-btns"><div class="rb-st"><label class="rb-chk"><input type="checkbox"> Ortofoto</label><label class="rb-chk"><input type="checkbox"> Katastr</label><label class="rb-chk"><input type="checkbox"> Přesnost hranic</label><label class="rb-chk"><input type="checkbox"> ZPS plochy</label></div></div><b class="rb-gn">Podklady z map (WMS)</b></div><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Čísla bodů"><i class="ri" style="--i:50"></i><span>Čísla bodů</span></button><button type="button" class="rb-v" data-nastroj="Výšky bodů"><i class="ri" style="--i:51"></i><span>Výšky bodů</span></button><button type="button" class="rb-v" data-nastroj="Kódy bodů"><i class="ri" style="--i:52"></i><span>Kódy bodů</span></button></div><b class="rb-gn">Popisky bodů</b></div></div></div>
         </div>
         <div class="kat-kotva">
           <div class="kat" id="katalog" role="dialog" aria-label="Katalog objektů ZPS" hidden>
@@ -137,10 +133,6 @@
           <div><span class="c-ok">✓</span><b>1.2</b> Oblast změny je v pořádku</div>
         </div>
         </div>
-        <div class="app-view off" data-pohled="udm">
-          <div class="wip"><span>WIP (work in progress) – záložka ještě není hotová</span></div>
-          <div class="app-web"><p><b>UDM</b><span>Připravujeme. Záložku zatím staví kreslení skřítci.</span></p></div>
-        </div>
         <div class="app-view off" data-pohled="cad">
           <div class="wip"><span>WIP (work in progress) – záložka ještě není hotová</span></div>
           <div class="app-web app-cad"><div><svg viewBox="0 0 320 170" aria-hidden="true"><g class="tin"><path class="t1" d="M20 130 L70 60 L115 135 Z"/><path class="t3" d="M70 60 L150 40 L115 135 Z"/><path class="t4" d="M150 40 L185 105 L115 135 Z"/><path class="t4" d="M150 40 L235 50 L185 105 Z"/><path class="t3" d="M235 50 L250 130 L185 105 Z"/><path class="t2" d="M185 105 L250 130 L115 135 Z"/><path class="t2" d="M235 50 L300 95 L250 130 Z"/></g><g class="m-pt"><circle cx="20" cy="130" r="3.2"/><circle cx="70" cy="60" r="3.2"/><circle cx="115" cy="135" r="3.2"/><circle cx="150" cy="40" r="3.2"/><circle cx="185" cy="105" r="3.2"/><circle cx="235" cy="50" r="3.2"/><circle cx="250" cy="130" r="3.2"/><circle cx="300" cy="95" r="3.2"/></g></svg><p><b>CAD: model terénu a kubatury</b><span>Kreslení bez JVF a směrnic, kóty, šrafy, TIN a výpočet kubatur. <a href="cad.html">Více na stránce CAD</a></span></p></div></div>
@@ -157,8 +149,7 @@
         
         <div class="app-status"><span id="app-stav">Připraveno</span><span class="r">Zakázka: 00424 · JVF 1.5.0.2</span></div>
       </div>
-      <div class="vz-prep" role="radiogroup" aria-label="Vzhled tlačítek"><span>Vzhled tlačítek:</span><button type="button" role="radio" aria-checked="true" class="on" data-rezim="tlacitka">Jen tlačítka</button><button type="button" role="radio" aria-checked="false" data-rezim="ribbon">Moderní RIBBON menu</button></div>
-      <figcaption class="app-caption">Ilustrace okna programu. Vzhled tlačítek se v programu volí v Nastavení. Zkuste otevřít Katalog objektů ZPS, přepínat záložky a karty.</figcaption>
+      <figcaption class="app-caption">Ilustrace okna programu. Zkuste otevřít Katalog objektů ZPS, přepínat záložky a karty.</figcaption>
     </figure>
   </div>
 </div>
@@ -211,7 +202,7 @@
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v3h16v-3"/></svg></div>
         <h3>Podkladové mapy</h3>
-        <p>Pod plánek lze zapnout ortofoto, katastrální mapu, přesnost hranic parcel i vrstvy z DTM: ZPS, technickou infrastrukturu, přípojky, území správců (ŘSD, SŽ) a zamčená území ZPS.</p>
+        <p>Pod plánek lze zapnout ortofoto, katastrální mapu, přesnost hranic parcel, topografickou mapu i vrstvy z DTM: ZPS, technickou infrastrukturu, přípojky, území správců (ŘSD, SŽ) a zamčená území ZPS.</p>
       </div>
 
       <div class="card">
@@ -260,6 +251,21 @@
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14M12 6v12M9 18h6"/></svg></div>
         <h3>Textová pole v náčrtu</h3>
         <p>Popisy do měřického náčrtu s volbou písma, natočení a zarovnání, i rovnoběžně s prvky. Texty jdou do PDF náčrtu, DXF a DGN V7 a lze je kopírovat i z referenčních výkresů.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v2H6v4H4zM20 4h-6v2h4v4h2zM4 20h6v-2H6v-4H4zM20 20h-6v-2h4v-4h2z"/><circle cx="12" cy="12" r="2.5"/></svg></div>
+        <h3>Výřez z DTM</h3>
+        <p>V plánku ohradíte území a program z veřejných datových sad DTM, bez přihlášení, sestaví a načte podklad ZPS. Není to oficiální výdej.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></div>
+        <h3>Leták GAD a vzorová zakázka</h3>
+        <p>V Nápovědě je podrobný leták „GAD – krok za krokem“ se snímky programu, od založení zakázky po odevzdání. Ve složce programu je vzorová zakázka s cvičným výdejem, na které si GAD vyzkoušíte.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17L17 4l3 3L7 20z"/><path d="M8 13l2 2M11 10l2 2M14 7l2 2"/></svg></div>
+        <h3>Měření ploch a délek</h3>
+        <p>Měření vzdáleností a ploch, hromadné plochy a délky po vrstvách s tabulkou součtů, kterou jde zkopírovat nebo uložit do CSV.</p>
       </div>
     </div>
   </div>
@@ -324,7 +330,50 @@
     </div>
     <div class="news">
       <article>
-        <time datetime="2026-12-12">12. 12. 2026</time>
+        <time datetime="2026-12-26">26. 12. 2026</time>
+        <div>
+          <ul>
+            <li><b>Výřez z DTM:</b> v Data a výstupy ohradíte území a program z veřejných datových sad DTM, bez přihlášení, sestaví podklad ZPS. Není to oficiální výdej.</li>
+            <li>Měření ploch, hromadné plochy a hromadné délky s tabulkou součtů, kterou jde uložit do CSV.</li>
+            <li>Zakázku ZPS nebo CAD jde připojit jako referenční výkres a zakázka si pamatuje pohled.</li>
+            <li>Topografická mapa ČÚZK jako podklad plánku.</li>
+            <li>3D pohled ukazuje totéž co plánek a ovládá se jako v MicroStationu.</li>
+            <li>Výběr ohradou jako v CAD programech: zleva celé uvnitř, zprava i protnuté, Shift odebírá.</li>
+            <li>Úchop Střed prvku a úchop kolečkem, který si přiřadíte v Nastavení → Ovládání.</li>
+            <li>Doplňky jde schovat po jednom v Nastavení → Doplňky.</li>
+            <li>Smazání změněného objektu nejdřív vrátí původní polohu. Nová kontrola 2.1 hlídá smazané objekty změněné proti DTM.</li>
+          </ul>
+        </div>
+      </article>
+      <article>
+        <time datetime="2026-12-20">20. 12. 2026</time>
+        <div>
+          <ul>
+            <li><b>Nový leták GAD „krok za krokem“</b> v nabídce Nápověda se snímky programu a vzorová zakázka na vyzkoušení.</li>
+            <li>Ovládání jen přes ribbon menu, lišty s tlačítky jsou pryč.</li>
+            <li>Před kontrolou se nové linie dělí jen v místech napojení, konstrukční prvek zůstává celý.</li>
+            <li>Technická zpráva uvádí jen platné předpisy.</li>
+            <li>Filtr bodů podle kódu v Tabulce souřadnic.</li>
+            <li>Seznam souřadnic jde na plánek přetáhnout z Průzkumníka.</li>
+            <li>Mnohem rychlejší práce s velkými výkresy a tabulkami.</li>
+          </ul>
+        </div>
+      </article>
+      <article>
+        <time datetime="2026-12-18">17.–18. 12. 2026</time>
+        <div>
+          <ul>
+            <li>PDF a obrázky jako podklad plánku. Umístí se přes tři známé body a vektorové PDF jde převést na čáry.</li>
+            <li>Transformace reference přes tři body (podobnostní nebo afinní), například DWG v milimetrech do metrů.</li>
+            <li>Katastrální mapa ČÚZK (DGN) se stáhne, upraví a připojí jako reference.</li>
+            <li>Vrstvy referencí jde vypínat a zapínat a velké reference se čtou z mezipaměti.</li>
+            <li>Vlastní zkratky ovládání plánku v Nastavení → Ovládání.</li>
+            <li>Výpočty: mezní odchylky polygonových pořadů podle Návodu ČÚZK.</li>
+          </ul>
+        </div>
+      </article>
+      <article>
+        <time datetime="2026-12-12">12.–13. 12. 2026</time>
         <div>
           <ul>
             <li>Profily osob v Nastavení (přidat, upravit, smazat), „Najít v ARES“ i u zhotovitele a datum z kalendáře.</li>
@@ -332,6 +381,8 @@
             <li>V Nápovědě je leták „GAD – krok za krokem“.</li>
             <li>Program se spouští v maximalizovaném okně.</li>
             <li>Méněbarevné RIBBON menu je zrušené, zůstává Moderní.</li>
+            <li>Doplňky (Nastavení → Doplňky): samostatné balíčky, které přidávají další funkce.</li>
+            <li>Filtrovat výběr podle typu a Spojit do aktivního, které zkopíruje referenční výkres do projektu.</li>
           </ul>
         </div>
       </article>
@@ -352,7 +403,7 @@
         <div>
           <ul>
             <li>Čáry z referenčního výkresu jde zkopírovat do objektů ZPS a na jejich vrcholy vložit podrobné body.</li>
-            <li>Záložky UDM, CAD, Výpočty a Weby DTM jsou ve výchozím stavu schované, zapínají se v Nastavení → Vzhled.</li>
+            <li>Záložky CAD, Výpočty a Weby DTM jsou ve výchozím stavu schované, zapínají se v Nastavení → Vzhled.</li>
             <li>Vlastní barva vzhledu programu.</li>
             <li>Opravená falešná chyba u výšky výškových bodů.</li>
           </ul>
@@ -378,7 +429,6 @@
         <time datetime="2026-12-04">4. 12. 2026</time>
         <div>
           <ul>
-            <li><b>Přípravy pro UDM:</b> v horní liště přibyla záložka UDM. Zatím je prázdná, má pásku WIP (rozpracováno) a staví ji kreslení skřítci.</li>
             <li><b>Přípravy pro výpočetní modul:</b> přibyla záložka Výpočty, také s páskou WIP. Geodetické výpočty v ní teprve ladíme, výsledky si proto ověřujte.</li>
             <li>Program jde spustit jen jednou: druhé spuštění ukáže už otevřené okno a dvojklik na zakázku ji otevře v běžícím programu.</li>
             <li>Horní lišta se v úzkém okně stáhne, aby se vešla všechna tlačítka.</li>
@@ -540,13 +590,6 @@
       <p>Plány nejsou závazné a nemají pevný termín. Máte nápad nebo potřebu? <a href="mailto:info@dtmko.cz">Napište nám.</a></p>
     </div>
     <div class="card plan">
-      <h3>Záložka UDM</h3>
-      <p><b>Do budoucna plánujeme přidat záložku UDM, ve které půjde kreslit skutečné stavy podle rozšířeného datového modelu ČKZ – UDM.</b></p>
-      <p>Přípravy už začaly, záložka je v programu s páskou WIP.</p>
-      <p>UDM (Univerzální datový model ČKZ) je rozšíření datového modelu DTM krajů, které vzniká pod hlavičkou České komory zeměměřičů. Má geodetům umožnit sbírat a spravovat standardní prostorová data v jednotné struktuře, včetně těch, která se do DTM zařadit nedají: například vrstevnice, šrafy, geodetické body, popisy a poznámky, dopravní značení, stromy nebo mobiliář. Data v UDM mají jít automaticky převést do DTM a využít i pro pasporty nebo projekci včetně exportu do CAD.</p>
-      <p>UDM se dál vyvíjí, proto se podoba záložky bude řídit jeho aktuální verzí. <a href="https://www.zememeric.cz/wp-content/uploads/2025/08/udm-Popis-struktury-UDM.pdf" target="_blank" rel="noopener">Popis struktury UDM (PDF, ČKZ)</a></p>
-    </div>
-    <div class="card plan">
       <h3>Záložka Výpočty</h3>
       <p><b>Záložka Výpočty už v programu funguje, ještě ale ladíme detaily a kontrolujeme vzorce.</b></p>
       <p>Naměřená data spočítáte a nové body rovnou pošlete do zakázky, ke každému výpočtu je protokol. Záložku zapnete v Nastavení → Vzhled, výsledky si zatím ověřujte.</p>
@@ -579,7 +622,7 @@
       </details>
       <details>
         <summary>Kam se posílají moje data?</summary>
-        <p>Nikam. Zakázky, kresby a všechny výstupy se zpracovávají a ukládají jen ve vašem počítači a program je neodesílá. Internet používá jen tehdy, když o to požádáte nebo když kontroluje aktualizace: pro podkladové mapy ČÚZK a DTM, doplnění údajů z ARES, zjištění kraje, vyhledání adresy (RÚIAN) a nové verze programu. Po prvním spuštění každé nové verze program navíc jednou stáhne z jejího vydání na GitHubu malý soubor s číslem verze. GitHub stažení počítá, takže se zjistí přibližný počet spuštěných instalací, ale bez čísla instalace, jména a polohy. Jde to vypnout v Nastavení → Aktualizace.</p>
+        <p>Nikam. Zakázky, kresby a všechny výstupy se zpracovávají a ukládají jen ve vašem počítači a program je neodesílá. Internet používá jen tehdy, když o to požádáte nebo když kontroluje aktualizace: pro podkladové mapy ČÚZK a DTM (včetně topografické a katastrální mapy), Výřez z veřejných datových sad DTM, doplnění údajů z ARES, zjištění kraje, vyhledání adresy (RÚIAN) a nové verze programu. Po prvním spuštění každé nové verze program navíc jednou stáhne z jejího vydání na GitHubu malý soubor s číslem verze. GitHub stažení počítá, takže se zjistí přibližný počet spuštěných instalací, ale bez čísla instalace, jména a polohy. Jde to vypnout v Nastavení → Aktualizace.</p>
       </details>
       <details>
         <summary>Odesílá program data rovnou do IS DMVS?</summary>
@@ -591,7 +634,7 @@
       </details>
       <details>
         <summary>Funguje program bez internetu?</summary>
-        <p>Kreslení, kontroly a všechny exporty ano. Internet potřebují jen podkladové mapy, doplnění údajů z ARES, vyhledání adresy, Portál DMVS a aktualizace.</p>
+        <p>Kreslení, kontroly a všechny exporty ano. Internet potřebují jen podkladové mapy, Výřez z DTM, doplnění údajů z ARES, vyhledání adresy, Portál DMVS a aktualizace.</p>
       </details>
       <details>
         <summary>Windows hlásí „Neznámý vydavatel“ nebo instalátor zablokoval. Co s tím?</summary>
@@ -635,6 +678,6 @@
 </footer>
 
 <script src="katalog.js?v=1"></script>
-<script src="script.js?v=10"></script>
+<script src="script.js?v=11"></script>
 </body>
 </html>

@@ -13,7 +13,7 @@
 <meta property="og:url" content="https://dtmko.cz/cad">
 <meta property="og:image" content="https://dtmko.cz/assets/logo.png">
 <link rel="canonical" href="https://dtmko.cz/cad">
-<link rel="stylesheet" href="style.css?v=24">
+<link rel="stylesheet" href="style.css?v=25">
 </head>
 <body>
 <a class="skip" href="#obsah">Přeskočit na obsah</a>
@@ -51,21 +51,27 @@
       <p class="note">CAD je zatím rozpracovaný (WIP). Po instalaci ho zapnete v Nastavení → Vzhled. Výsledky si ověřujte.</p>
     </div>
     <figure style="margin:0">
-      <div class="app" id="ukazka-cad" role="group" aria-label="Ukázka CADu: výkres s kótami a šrafami, nebo model terénu s vrstevnicemi">
+      <div class="app" id="ukazka-cad" data-vzhled="ribbon" role="group" aria-label="Ukázka CADu: výkres s kótami, model terénu nebo profil řezu, karty ribbonu jdou přepnout">
         <div class="app-title"><img src="assets/logo.png" alt="" width="26" height="16"> Výkres – Ondrovo DTMko (CAD) <span class="wc"><i>—</i><i>☐</i><i>✕</i></span></div>
         <div class="app-bar"><span><img class="ik ik-l" src="assets/ikony/zakazky.png" alt=""><img class="ik ik-d" src="assets/ikony/zakazky-tmava.png" alt="">Zakázky</span><span><img class="ik ik-l" src="assets/ikony/nova.png" alt=""><img class="ik ik-d" src="assets/ikony/nova-tmava.png" alt="">Nová</span><span><img class="ik ik-l" src="assets/ikony/ulozit.png" alt=""><img class="ik ik-d" src="assets/ikony/ulozit-tmava.png" alt="">Uložit</span><span><img class="ik ik-l" src="assets/ikony/nastaveni.png" alt=""><img class="ik ik-d" src="assets/ikony/nastaveni-tmava.png" alt="">Nastavení</span><i class="sep"></i><a href="./"><img class="ik ik-l" src="assets/ikony/udm.png" alt=""><img class="ik ik-d" src="assets/ikony/udm-tmava.png" alt="">ZPS</a><button type="button" class="on"><img class="ik ik-l" src="assets/ikony/cad.png" alt=""><img class="ik ik-d" src="assets/ikony/cad-tmava.png" alt="">CAD</button></div>
-        <div class="app-tools"><button type="button" class="on" data-cad="vykres" aria-pressed="true">Výkres s kótami</button><button type="button" data-cad="tin" aria-pressed="false">TIN a vrstevnice</button><i class="br"></i><span>Kreslení ▾</span><span>Editace ▾</span><span>Manipulace ▾</span><span>Kóty ▾</span><span>Šrafy ▾</span><span>Hladiny</span><span>Tisk</span></div>
+        <div class="app-ribbon">
+          <div class="rb-tabs" role="tablist" aria-label="Karty ribbonu CADu"><button type="button" role="tab" class="on" data-rtab="kresleni" aria-selected="true">Kreslení</button><button type="button" role="tab" class="" data-rtab="editace" aria-selected="false">Editace</button><button type="button" role="tab" class="" data-rtab="manipulace" aria-selected="false">Manipulace</button><button type="button" role="tab" class="" data-rtab="funkce" aria-selected="false">Speciální funkce</button><button type="button" role="tab" class="" data-rtab="tin" aria-selected="false">TIN a kubatury</button><button type="button" role="tab" class="" data-rtab="data" aria-selected="false">Data a výstupy</button></div>
+          <div class="rb-quick"><button type="button" class="rb-q"><i class="ri s" style="--i:0"></i><span>Zpět</span></button><button type="button" class="rb-q"><i class="ri s" style="--i:1"></i><span>Vpřed</span></button><button type="button" class="rb-q"><i class="ri s" style="--i:2"></i><span>Výběr</span></button><button type="button" class="rb-q"><i class="ri s" style="--i:3"></i><span>Smazat</span></button><i class="sep"></i><button type="button" class="rb-q" title="Přiblížit vše" aria-label="Přiblížit vše"><i class="ri s" style="--i:4"></i></button><button type="button" class="rb-q" title="Přiblížit" aria-label="Přiblížit"><i class="ri s" style="--i:5"></i></button><button type="button" class="rb-q" title="Oddálit" aria-label="Oddálit"><i class="ri s" style="--i:6"></i></button><i class="sep"></i><button type="button" class="rb-q"><i class="ri s" style="--i:7"></i><span>2D</span></button><button type="button" class="rb-q"><i class="ri s" style="--i:8"></i><span>3D</span></button><span class="rb-sum">Hladina: Terén</span></div>
+          <div class="rb-band"><div class="rb-panel" data-rpanel="kresleni"><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Polylinie"><i class="ri" style="--i:10"></i><span>Polylinie</span></button><button type="button" class="rb-v" data-nastroj="Polygon"><i class="ri" style="--i:11"></i><span>Polygon</span></button><button type="button" class="rb-v" data-nastroj="Úsečka"><i class="ri" style="--i:12"></i><span>Úsečka</span></button><button type="button" class="rb-v" data-nastroj="Pravoúhlá kresba"><i class="ri" style="--i:65"></i><span>Pravoúhlá kresba</span></button></div><b class="rb-gn">Linie</b></div><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Oblouk 3 body"><i class="ri" style="--i:89"></i><span>Oblouk 3 body</span></button><div class="rb-st"><button type="button" class="rb-m" data-nastroj="Kružnice 3 body"><i class="ri s" style="--i:63"></i><span>Kružnice 3 body</span></button><button type="button" class="rb-m" data-nastroj="Střed a poloměr"><i class="ri s" style="--i:64"></i><span>Střed a poloměr</span></button></div></div><b class="rb-gn">Oblouky a kružnice</b></div><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Délková"><i class="ri" style="--i:69"></i><span>Délková</span></button><div class="rb-st"><button type="button" class="rb-m" data-nastroj="Poloměr"><i class="ri s" style="--i:70"></i><span>Poloměr</span></button><button type="button" class="rb-m" data-nastroj="Průměr"><i class="ri s" style="--i:71"></i><span>Průměr</span></button></div></div><b class="rb-gn">Kóty</b></div><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="AccuDraw"><i class="ri" style="--i:66"></i><span>AccuDraw</span></button></div><b class="rb-gn">AccuDraw</b></div></div><div class="rb-panel off" data-rpanel="editace"><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Zaoblit roh"><i class="ri" style="--i:67"></i><span>Zaoblit roh</span></button><button type="button" class="rb-v" data-nastroj="Zkosit roh"><i class="ri" style="--i:68"></i><span>Zkosit roh</span></button></div><b class="rb-gn">Rohy</b></div><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Upravit vrcholy"><i class="ri" style="--i:17"></i><span>Upravit vrcholy</span></button><div class="rb-st"><button type="button" class="rb-m" data-nastroj="Vložit"><i class="ri s" style="--i:18"></i><span>Vložit</span></button><button type="button" class="rb-m" data-nastroj="Odstranit"><i class="ri s" style="--i:19"></i><span>Odstranit</span></button></div></div><b class="rb-gn">Vrcholy</b></div><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Rovnoběžný posun"><i class="ri" style="--i:20"></i><span>Rovnoběžný posun</span></button><div class="rb-st"><button type="button" class="rb-m" data-nastroj="Prodloužit"><i class="ri s" style="--i:21"></i><span>Prodloužit</span></button><button type="button" class="rb-m" data-nastroj="K elementu"><i class="ri s" style="--i:22"></i><span>K elementu</span></button></div></div><b class="rb-gn">Prodloužení a posun</b></div></div><div class="rb-panel off" data-rpanel="manipulace"><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Přesunout"><i class="ri" style="--i:25"></i><span>Přesunout</span></button><button type="button" class="rb-v" data-nastroj="Kopírovat"><i class="ri" style="--i:26"></i><span>Kopírovat</span></button><div class="rb-st"><button type="button" class="rb-m" data-nastroj="Otočit"><i class="ri s" style="--i:27"></i><span>Otočit</span></button><button type="button" class="rb-m" data-nastroj="Velikost"><i class="ri s" style="--i:28"></i><span>Velikost</span></button></div></div><b class="rb-gn">Přesun a tvar</b></div><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Smazat element"><i class="ri" style="--i:29"></i><span>Smazat element</span></button><button type="button" class="rb-v" data-nastroj="Řez"><i class="ri" style="--i:62"></i><span>Řez</span></button></div><b class="rb-gn">Mazání</b></div></div><div class="rb-panel off" data-rpanel="funkce"><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Spočítat průsečíky"><i class="ri" style="--i:33"></i><span>Spočítat průsečíky</span></button><button type="button" class="rb-v" data-nastroj="Body na vrcholech"><i class="ri" style="--i:99"></i><span>Body na vrcholech</span></button><button type="button" class="rb-v" data-nastroj="Profil řezu"><i class="ri" style="--i:61"></i><span>Profil řezu</span></button></div><b class="rb-gn">Zpracování</b></div><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Měření vzdáleností"><i class="ri" style="--i:36"></i><span>Měření vzdáleností</span></button><button type="button" class="rb-v" data-nastroj="Měření plochy"><i class="ri" style="--i:72"></i><span>Měření plochy</span></button><button type="button" class="rb-v" data-nastroj="Hromadné plochy"><i class="ri" style="--i:90"></i><span>Hromadné plochy</span></button></div><b class="rb-gn">Měření</b></div><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Převzít z reference"><i class="ri" style="--i:73"></i><span>Převzít z reference</span></button><button type="button" class="rb-v" data-nastroj="Katastrální mapa"><i class="ri" style="--i:74"></i><span>Katastrální mapa</span></button></div><b class="rb-gn">Pomůcky</b></div></div><div class="rb-panel off" data-rpanel="tin"><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Vytvořit TIN"><i class="ri" style="--i:75"></i><span>Vytvořit TIN</span></button><button type="button" class="rb-v" data-nastroj="TIN obvodu"><i class="ri" style="--i:76"></i><span>TIN obvodu</span></button><button type="button" class="rb-v" data-nastroj="Vrstevnice"><i class="ri" style="--i:77"></i><span>Vrstevnice</span></button></div><b class="rb-gn">Povrch (TIN)</b></div><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Šipky spádu"><i class="ri" style="--i:78"></i><span>Šipky spádu</span></button></div><b class="rb-gn">Šipky spádu</b></div><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Kubatura"><i class="ri" style="--i:79"></i><span>Kubatura</span></button></div><b class="rb-gn">Kubatury</b></div></div><div class="rb-panel off" data-rpanel="data"><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Importovat výkres"><i class="ri" style="--i:83"></i><span>Importovat výkres</span></button><button type="button" class="rb-v" data-nastroj="Importovat body"><i class="ri" style="--i:41"></i><span>Importovat body</span></button><button type="button" class="rb-v" data-nastroj="Tabulka bodů"><i class="ri" style="--i:84"></i><span>Tabulka bodů</span></button><button type="button" class="rb-v" data-nastroj="Reference"><i class="ri" style="--i:80"></i><span>Reference</span></button></div><b class="rb-gn">Načtení a import</b></div><div class="rb-grp"><div class="rb-btns"><button type="button" class="rb-v" data-nastroj="Do DXF"><i class="ri" style="--i:85"></i><span>Do DXF</span></button><button type="button" class="rb-v" data-nastroj="Do DGN"><i class="ri" style="--i:86"></i><span>Do DGN</span></button><button type="button" class="rb-v" data-nastroj="Tisk / PDF"><i class="ri" style="--i:87"></i><span>Tisk / PDF</span></button></div><b class="rb-gn">Výstupy</b></div></div></div>
+        </div>
         <div class="wip"><span>WIP (work in progress) – záložka ještě není hotová</span></div>
         <div class="app-body">
           <div class="app-canvas cad-platno">
             <div data-cadpohled="vykres"><svg viewBox="0 0 560 320" aria-hidden="true"><defs><pattern id="sraf" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="c-s" x1="0" y1="0" x2="0" y2="10"/></pattern></defs><path class="c-l" d="M40 60 L300 40 L330 220 L60 260 Z"/><path class="c-l" fill="url(#sraf)" style="fill:url(#sraf)" d="M110 110 L230 101 L238 180 L118 189 Z"/><circle class="c-l" cx="430" cy="110" r="46"/><path class="c-o" d="M384 110 H476 M430 64 V156"/><path class="c-d" d="M0 292 C140 270 260 300 560 262"/><path class="c-k" d="M38 34 L298 14 M40 60 L38 30 M300 40 L298 10"/><path class="c-k" d="M38 34 l12 -5 M38 34 l12 3 M298 14 l-12 -3 M298 14 l-12 5"/><text class="c-t" x="168" y="19" transform="rotate(-4.4 168 19)">26,08</text><path class="c-k" d="M430 110 L462 77 M462 77 H500"/><text class="c-t" x="470" y="72">R 4,60</text><text class="c-n" x="150" y="152">stavba</text><text class="c-n" x="250" y="226">plocha 512 m²</text></svg></div>
             <div data-cadpohled="tin" class="off"><svg viewBox="0 0 560 320" aria-hidden="true"><g class="tin"><path class="t1" d="M40 250 L110 110 L200 265 Z"/><path class="t3" d="M110 110 L270 60 L200 265 Z"/><path class="t4" d="M270 60 L320 190 L200 265 Z"/><path class="t4" d="M270 60 L420 80 L320 190 Z"/><path class="t3" d="M420 80 L440 250 L320 190 Z"/><path class="t2" d="M320 190 L440 250 L200 265 Z"/><path class="t2" d="M420 80 L500 170 L440 250 Z"/></g><g class="vrs"><path d="M72 188 C130 196 160 226 188 242"/><path d="M92 147 C150 150 190 215 265 225 S390 224 468 208"/><path d="M165 93 C190 140 240 190 300 185 S420 150 478 146"/><path d="M230 72 C240 120 280 150 330 148 S400 110 440 100"/></g><text class="c-t" x="150" y="196">312</text><text class="c-t" x="250" y="146">313</text><text class="c-t" x="366" y="122">314</text><g class="m-pt"><circle cx="40" cy="250" r="4"/><circle cx="110" cy="110" r="4"/><circle cx="200" cy="265" r="4"/><circle cx="270" cy="60" r="4"/><circle cx="320" cy="190" r="4"/><circle cx="420" cy="80" r="4"/><circle cx="440" cy="250" r="4"/><circle cx="500" cy="170" r="4"/></g><g class="skala"><rect x="524" y="70" width="14" height="40" style="fill:#d9702f"/><rect x="524" y="110" width="14" height="40" style="fill:#e0b53a"/><rect x="524" y="150" width="14" height="40" style="fill:#8db84a"/><rect x="524" y="190" width="14" height="40" style="fill:#3f8f5a"/></g><text class="c-t" x="516" y="76" text-anchor="end">315 m</text><text class="c-t" x="516" y="232" text-anchor="end">311 m</text></svg></div>
+            <div data-cadpohled="rez" class="off"><svg viewBox="0 0 560 320" aria-hidden="true"><path class="c-o" d="M40 40 V270 M140 40 V270 M240 40 V270 M340 40 V270 M440 40 V270 M520 40 V270"/><path class="c-d" style="stroke:var(--accent)" d="M30 150 H535"/><path class="r-vykop" d="M40 215 L90 190 L140 118 L190 96 L240 128 L290 160 L340 205 L370 150 L370 150 Z" style="display:none"/><path class="r-teren" d="M40 215 L90 190 L140 118 L190 96 L240 128 L290 168 L340 205 L400 178 L440 150 L520 132"/><path class="c-k" style="stroke:var(--new);stroke-width:2" d="M40 205 L140 160 L240 150 L340 180 L440 160 L520 150"/><g class="m-pt"><circle cx="40" cy="215" r="3.4"/><circle cx="140" cy="118" r="3.4"/><circle cx="240" cy="128" r="3.4"/><circle cx="340" cy="205" r="3.4"/><circle cx="440" cy="150" r="3.4"/><circle cx="520" cy="132" r="3.4"/></g><text class="c-t" x="40" y="292" text-anchor="middle">0+00</text><text class="c-t" x="140" y="292" text-anchor="middle">0+25</text><text class="c-t" x="240" y="292" text-anchor="middle">0+50</text><text class="c-t" x="340" y="292" text-anchor="middle">0+75</text><text class="c-t" x="440" y="292" text-anchor="middle">1+00</text><text class="c-t" x="520" y="292" text-anchor="middle">1+20</text><text class="c-n" x="538" y="146" text-anchor="end" style="fill:var(--accent);fill-opacity:1">srovnávací rovina</text><text class="c-n" x="48" y="38">Profil řezu</text></svg></div>
           </div>
-          <aside class="app-side"><h4>Hladiny</h4><dl><dt>Stavby</dt><dd>●</dd><dt>Hranice</dt><dd>●</dd><dt>Kóty</dt><dd>●</dd><dt>Šrafy</dt><dd>●</dd><dt>Terén</dt><dd>●</dd></dl></aside>
+          <aside class="app-side"><h4><span><i class="ri s" style="--i:95"></i></span>Hladiny</h4><dl><dt>Stavby</dt><dd>●</dd><dt>Hranice</dt><dd>●</dd><dt>Kóty</dt><dd>●</dd><dt>Šrafy</dt><dd>●</dd><dt>Terén</dt><dd>●</dd></dl></aside>
         </div>
         <div class="app-status"><span>Připraveno</span><span class="r">Zakázka CAD</span></div>
       </div>
-      <figcaption class="app-caption">Ilustrace. Přepněte mezi výkresem a modelem terénu.</figcaption>
+      <div class="vz-prep cad-prep"><span>Ukázka:</span><button type="button" class="on" data-cad="vykres" aria-pressed="true">Výkres s kótami</button><button type="button" data-cad="tin" aria-pressed="false">TIN a vrstevnice</button><button type="button" data-cad="rez" aria-pressed="false">Profil řezu</button></div>
+      <figcaption class="app-caption">Ilustrace. Přepněte ukázku nebo karty ribbonu.</figcaption>
     </figure>
   </div>
 </div>
@@ -87,6 +93,7 @@
           <li><b>Vrstevnice</b> s popisy výšek (zaoblené nebo lomené), dají se uložit do výkresu</li>
           <li><b>Výškový gradient</b> se stupnicí a 3D povrch se stínováním</li>
           <li><b>TIN jako povrch</b> i ve 2D plánku a v tisku do PDF</li>
+          <li><b>Šipky spádu</b> v trojúhelnících sítě, i se spádem v %, a mazání trojúhelníků klikem nebo čárou</li>
         </ul>
       </div>
       <figure class="rez">
@@ -113,11 +120,10 @@
       <h2>Co v CADu nakreslíte</h2>
     </div>
     <div class="grid">
-
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></div>
         <h3>Kreslení</h3>
-        <p>Čáry, polygony, obdélníky, kružnice, oblouky, body, texty, plochy, bloky a značky. Hladiny, úchopy, 3D pohled, Zpět a Vpřed.</p>
+        <p>Čáry, polygony, obdélníky, pravoúhlá kresba, kružnice a oblouky (i svislé), body, texty, plochy, bloky a značky. AccuDraw pro zadání délky a úhlu z klávesnice, zaoblení a zkosení rohů, hladiny, úchopy, 3D pohled a Zpět a Vpřed.</p>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7v10M20 7v10M4 12h16M7 9l-3 3 3 3M17 9l3 3-3 3"/></svg></div>
@@ -125,9 +131,9 @@
         <p>Délkové kóty, poloměr, průměr a úhel, okótování celé čáry. Šrafy a výplně klikem dovnitř obrysu a popis plochy s výměrou.</p>
       </div>
       <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6"/><rect x="4" y="9" width="16" height="8" rx="1"/><path d="M7 14h10v7H7z"/></svg></div>
-        <h3>Tisk a výměna dat</h3>
-        <p>Tisk A4 až A0 v měřítku do PDF nebo na tiskárnu s popisovým polem. Import DXF, DGN a seznamu souřadnic, export DXF a DGN, mapy WMS jako podklad.</p>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 5-8 4 5"/><path d="M3 21h18" stroke-dasharray="3 3"/></svg></div>
+        <h3>Řez a profil řezu</h3>
+        <p>Podél linie vznikne výkres profilu s výškami z čar, ploch, bodů a sítě TIN, se srovnávací rovinou a staničením. Nástroj Řez smaže vše mimo pás kolem linie.</p>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="3"/><path d="M14 4h6v6h-6zM3 17h3M10 17h4M18 17h3"/></svg></div>
@@ -135,14 +141,29 @@
         <p>Knihovna značek z buněk MicroStationu (.cel) s hledáním a náhledem a typy čar z knihoven (.rsc). Texty v typech čar se zatím nekreslí.</p>
       </div>
       <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4-8 4z"/><path d="M4 13l8 4 8-4"/></svg></div>
-        <h3>Referenční výkresy</h3>
-        <p>DXF, DWG a DGN (V7 i V8) jako podklad s přichytáváním. Výkres jde skrýt, zešedit nebo odpojit.</p>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 14l2-2 2 2 3-3"/></svg></div>
+        <h3>Podklady z PDF a obrázků</h3>
+        <p>PDF a obrázky (PNG, JPG, TIF) se umístí přes tři známé body a jsou podkladem pod kresbou. Vektorové PDF jde převést na čáry. Referenci jde transformovat, například DWG v milimetrech do metrů.</p>
       </div>
       <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h6l2 2h10v10H3z"/></svg></div>
-        <h3>Zakázky CAD</h3>
-        <p>Zakázky CAD jsou oddělené od zakázek DTM, v jedné složce mohou být obě.</p>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4-8 4z"/><path d="M4 13l8 4 8-4"/></svg></div>
+        <h3>Referenční výkresy</h3>
+        <p>DXF, DWG a DGN (V7 i V8), případně celá zakázka jako podklad s přichytáváním. Výkres jde skrýt, zešedit, odpojit a vypínat po vrstvách.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17L17 4l3 3L7 20z"/><path d="M8 13l2 2M11 10l2 2M14 7l2 2"/></svg></div>
+        <h3>Měření</h3>
+        <p>Měření vzdáleností a ploch, hromadné plochy a délky po hladinách s tabulkou součtů, kterou jde zkopírovat nebo uložit do CSV.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div>
+        <h3>Mapové podklady</h3>
+        <p>Topografická mapa, ortofoto a mapy DTM jako podklad. Katastrální mapa ČÚZK se stáhne pro vybrané katastrální území a připraví jako reference.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6"/><rect x="4" y="9" width="16" height="8" rx="1"/><path d="M7 14h10v7H7z"/></svg></div>
+        <h3>Tisk a výměna dat</h3>
+        <p>Tisk A4 až A0 v měřítku nebo na volnou velikost stránky podle ohrady, do PDF nebo na tiskárnu, s popisovým polem. Import DXF, DGN a seznamu souřadnic, export DXF a DGN. Zakázky CAD jsou oddělené od zakázek DTM.</p>
       </div>
     </div>
   </div>
@@ -158,13 +179,48 @@
     </div>
     <div class="news">
       <article>
-        <time datetime="2026-12-12">12. 12. 2026</time>
+        <time datetime="2026-12-26">26. 12. 2026</time>
+        <div>
+          <ul>
+            <li><b>AccuDraw:</b> další bod jde zadat z klávesnice délkou a úhlem nebo staničením a kolmicí. K tomu pravoúhlá kresba a zaoblení a zkosení rohů.</li>
+            <li><b>Řez a Profil řezu:</b> podél linie vznikne výkres profilu, řez smaže vše mimo pás kolem linie.</li>
+            <li>Svislé a šikmé oblouky a kružnice, zkracování, prodlužování a dělení oblouků. Do DXF a DGN jdou oblouky jako skutečné oblouky.</li>
+            <li>Měření ploch, hromadné plochy a délky, topografická mapa jako podklad.</li>
+            <li>Tisk: volná velikost stránky podle ohrady a ruční umístění rozpisky.</li>
+            <li>Zakázku ZPS nebo CAD jde připojit jako referenční výkres a kružnice z referencí zůstávají skutečné kružnice.</li>
+          </ul>
+        </div>
+      </article>
+      <article>
+        <time datetime="2026-12-20">20. 12. 2026</time>
+        <div>
+          <ul>
+            <li>Import bodů už body neprůměruje a „TIN obvodu“ si ponechává výšky bodů obvodu.</li>
+            <li>Export do DGN V8 už nepotřebuje vlastní seed.</li>
+            <li>Výrazně rychlejší práce s velkými výkresy.</li>
+          </ul>
+        </div>
+      </article>
+      <article>
+        <time datetime="2026-12-18">17.–18. 12. 2026</time>
+        <div>
+          <ul>
+            <li><b>Tabulka bodů</b> s přepisováním, přečíslováním, překladem kódů a vyrovnáním na linii.</li>
+            <li>Šipky spádu v TIN a mazání trojúhelníků klikem nebo čárou.</li>
+            <li>PDF a obrázky jako podklad, transformace reference přes tři body.</li>
+            <li>Mesh z DWG a DGN V8, hladiny jdou vypínat klikem a všechny najednou.</li>
+          </ul>
+        </div>
+      </article>
+      <article>
+        <time datetime="2026-12-12">12.–13. 12. 2026</time>
         <div>
           <ul>
             <li>Knihovna značek z buněk MicroStationu (.cel) a typy čar z knihoven (.rsc). Texty v typech čar se zatím nekreslí.</li>
             <li>Vrstevnice s popisy výšek a výškový gradient se stupnicí.</li>
             <li>TIN jako povrch i ve 2D plánku a v tisku do PDF.</li>
             <li>Kóty: měřítko podle výkresu nebo pevné, kóta bez vynášecích čar.</li>
+            <li>Nový nástroj Ohrada – odstranit a Spojit do aktivního, které zkopíruje referenční výkres do kresby.</li>
           </ul>
         </div>
       </article>
@@ -207,6 +263,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=10"></script>
+<script src="script.js?v=11"></script>
 </body>
 </html>

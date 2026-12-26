@@ -188,53 +188,49 @@
     });
   }
 
-  // Přepínač vzhledu tlačítek (Jen tlačítka / RIBBON) a karty a nástroje RIBBON menu v ukázkovém okně.
-  if (okno) {
-    var prepinac = document.querySelector(".vz-prep");
-    if (prepinac) {
-      prepinac.addEventListener("click", function (e) {
-        var t = e.target.closest("button[data-rezim]");
-        if (!t) return;
-        okno.setAttribute("data-vzhled", t.getAttribute("data-rezim"));
-        prepinac.querySelectorAll("button").forEach(function (b) {
-          b.classList.toggle("on", b === t);
-          b.setAttribute("aria-checked", String(b === t));
-        });
-      });
-    }
-    okno.addEventListener("click", function (e) {
+  // Karty a nástroje RIBBON menu v ukázkových oknech (stránka DTM i CAD).
+  function ribbonOvladani(el) {
+    if (!el) return;
+    el.addEventListener("click", function (e) {
       var karta = e.target.closest("[data-rtab]");
       if (karta) {
         var klic = karta.getAttribute("data-rtab");
-        okno.querySelectorAll("[data-rtab]").forEach(function (b) {
+        el.querySelectorAll("[data-rtab]").forEach(function (b) {
           b.classList.toggle("on", b === karta);
           b.setAttribute("aria-selected", String(b === karta));
         });
-        okno.querySelectorAll("[data-rpanel]").forEach(function (p) { p.classList.toggle("off", p.getAttribute("data-rpanel") !== klic); });
+        el.querySelectorAll("[data-rpanel]").forEach(function (p) { p.classList.toggle("off", p.getAttribute("data-rpanel") !== klic); });
         return;
       }
       var nastroj = e.target.closest("[data-nastroj]");
       if (nastroj) {
         var zapnuty = nastroj.classList.contains("on");
-        okno.querySelectorAll("[data-nastroj].on").forEach(function (b) { b.classList.remove("on"); });
+        el.querySelectorAll("[data-nastroj].on").forEach(function (b) { b.classList.remove("on"); });
         if (!zapnuty) nastroj.classList.add("on");
-        document.getElementById("app-stav").textContent = zapnuty ? "Připraveno" : "Nástroj: " + nastroj.getAttribute("data-nastroj");
+        var stav = el.querySelector(".app-status span");
+        if (stav) stav.textContent = zapnuty ? "Připraveno" : "Nástroj: " + nastroj.getAttribute("data-nastroj");
       }
     });
   }
+  ribbonOvladani(okno);
 
-  // Ukázkové okno na stránce CAD: přepínání mezi výkresem a modelem terénu.
+  // Stránka CAD: přepínání mezi výkresem, modelem terénu a profilem řezu (přepne i kartu ribbonu).
   var cadOkno = document.getElementById("ukazka-cad");
   if (cadOkno) {
-    cadOkno.addEventListener("click", function (e) {
+    ribbonOvladani(cadOkno);
+    var cadFigura = cadOkno.closest("figure");
+    var kartaPodlePohledu = { vykres: "kresleni", tin: "tin", rez: "funkce" };
+    cadFigura.addEventListener("click", function (e) {
       var t = e.target.closest("button[data-cad]");
       if (!t) return;
       var klic = t.getAttribute("data-cad");
-      cadOkno.querySelectorAll("button[data-cad]").forEach(function (b) {
+      cadFigura.querySelectorAll("button[data-cad]").forEach(function (b) {
         b.classList.toggle("on", b === t);
         b.setAttribute("aria-pressed", String(b === t));
       });
       cadOkno.querySelectorAll("[data-cadpohled]").forEach(function (v) { v.classList.toggle("off", v.getAttribute("data-cadpohled") !== klic); });
+      var karta = cadOkno.querySelector('[data-rtab="' + kartaPodlePohledu[klic] + '"]');
+      if (karta) karta.click();
     });
   }
 })();
