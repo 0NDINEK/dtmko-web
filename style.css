@@ -540,3 +540,6 @@ footer .links a + a { border-left: 1px solid var(--line); margin-left: 14px; pad
 }
 .cad-prep { margin-top: 10px; }
 #ukazka-cad .app-side h4 .ri { width: 14px; height: 14px; vertical-align: -3px; margin-right: 5px; }
+.card .dl-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.card .dl-links a { padding: 4px 10px; font-size: 13.5px; text-decoration: none; color: var(--text); background: var(--btn); border: 1px solid var(--line); border-radius: var(--r); }
+.card .dl-links a:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-dark); }
