@@ -439,7 +439,7 @@ footer .links a + a { border-left: 1px solid var(--line); margin-left: 14px; pad
 }
 .app[data-vzhled="tlacitka"] .only-ribbon { display: none; }
 .app:not([data-vzhled="tlacitka"]) .only-classic { display: none; }
-.ri { display: inline-block; flex: none; --n: 102; background-repeat: no-repeat; background-size: calc(var(--n) * 100%) 100%; background-position: calc(var(--i) * 100% / (var(--n) - 1)) 0; }
+.ri { display: inline-block; flex: none; --n: 110; background-repeat: no-repeat; background-size: calc(var(--n) * 100%) 100%; background-position: calc(var(--i) * 100% / (var(--n) - 1)) 0; }
 .app[data-vzhled="ribbon"] .ri { background-image: var(--sp-plna); }
 .app-ribbon { background: var(--bg); border-bottom: 1px solid var(--line); font-size: 10px; font-size: clamp(5.4px, 1.5cqw, 10px); }
 .rb-tabs { display: flex; gap: 1px; padding: .35em .4em 0; border-bottom: 1px solid var(--line); overflow: hidden; }
@@ -543,3 +543,14 @@ footer .links a + a { border-left: 1px solid var(--line); margin-left: 14px; pad
 .card .dl-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .card .dl-links a { padding: 4px 10px; font-size: 13.5px; text-decoration: none; color: var(--text); background: var(--btn); border: 1px solid var(--line); border-radius: var(--r); }
 .card .dl-links a:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-dark); }
+.news-dalsi { display: grid; gap: 8px; background: none; border: 0; padding: 0; }
+.news-dalsi[open] { border: 0; }
+.news-starsi { display: grid; gap: 8px; margin-top: 8px; }
+.news-dalsi summary { justify-self: start; display: block; font-weight: 400; cursor: pointer; padding: 5px 14px; font-size: 13.5px; color: var(--text); background: var(--btn); border: 1px solid var(--line); border-radius: var(--r); }
+.news-dalsi summary::after { content: none; }
+.news-dalsi summary::before { content: "▸ "; }
+.news-dalsi[open] summary::before { content: "▾ "; }
+.news-dalsi summary:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-dark); }
+.news-dalsi summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.news-dalsi summary .kdy, .news-dalsi[open] summary .pri { display: none; }
+.news-dalsi[open] summary .kdy { display: inline; }
